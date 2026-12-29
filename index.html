@@ -473,6 +473,13 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
     .toast-anim { animation: slideUpToast 0.25s ease forwards; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .notif-pulse { animation: pulseRing 1.8s infinite; }
   </style>
 </head>
 <body class="antialiased">
@@ -598,18 +605,19 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <!-- Strictly Authorized Admin Panel Button -->
+        <!-- Strictly Authorized Admin Panel Button with Live Notification Badge -->
         <button
           id="navAdminBtn"
           type="button"
           data-route="admin"
-          class="hidden items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold btn-gold cursor-pointer"
+          class="hidden relative items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold btn-gold cursor-pointer"
         >
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
+          <span id="navAdminNotifBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center notif-pulse">0</span>
         </button>
 
-        <!-- Search Trigger (Opens Shop & focuses search) -->
+        <!-- Search Trigger -->
         <button
           id="navSearchTrigger"
           type="button"
@@ -668,7 +676,6 @@
          PAGE 1: HOME PAGE
          ========================================================== -->
     <section id="page-home" class="spa-page active">
-      <!-- Hero Banner -->
       <div class="astra-hero relative text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
           <div class="max-w-xl">
@@ -725,7 +732,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5 col-span-2 sm:col-span-1">
             <i data-lucide="truck" class="w-5 h-5" style="color: var(--gold-2);"></i>
-            <span class="text-xs font-semibold">All-India Delivery</span>
+            <span class="text-xs font-semibold">KM-Based Fair Delivery</span>
           </div>
         </div>
       </div>
@@ -832,7 +839,6 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
-        <!-- Category Pills -->
         <div id="shopCategoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
           <button data-cat="All" class="shop-cat-pill btn-gold px-4 py-2 rounded-full text-xs shrink-0 cursor-pointer">All</button>
           <button data-cat="L-Shape Sofa" class="shop-cat-pill btn-outline-lux px-4 py-2 rounded-full text-xs shrink-0 cursor-pointer">L-Shape Sofa</button>
@@ -875,47 +881,164 @@
     </section>
 
     <!-- ==========================================================
-         PAGE 4: CART & CHECKOUT PAGE (WITH LIVE ADMIN COUPONS)
+         PAGE 4: CART, EXACT ADDRESS, KM DELIVERY & PAYMENT QR PAGE
          ========================================================== -->
     <section id="page-cart" class="spa-page">
       <div class="surface-secondary border-b py-7" style="border-color: var(--border-subtle);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <span class="text-[11px] font-bold tracking-[0.24em] uppercase" style="color: var(--gold-2);">ROYAL CHECKOUT</span>
-          <h1 class="font-serif-lux section-title-fluid font-bold mt-1">Shopping Cart</h1>
+          <span class="text-[11px] font-bold tracking-[0.24em] uppercase" style="color: var(--gold-2);">ROYAL CHECKOUT &amp; PAYMENT</span>
+          <h1 class="font-serif-lux section-title-fluid font-bold mt-1">Order &amp; Checkout</h1>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-        <!-- Animated Order Confirmation -->
-        <div id="orderSuccessBox" class="hidden surface-card rounded-3xl p-7 sm:p-12 max-w-2xl mx-auto text-center">
-          <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-4">
-            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+
+        <!-- POST-SUBMIT PAYMENT QR + COPYABLE CRITERIA + WHATSAPP SCREEN -->
+        <div id="orderSuccessBox" class="hidden max-w-4xl mx-auto space-y-6">
+          <div class="surface-card rounded-3xl p-6 sm:p-8 text-center border-2" style="border-color: var(--border-gold-strong);">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-emerald-500/10 text-emerald-500">
+              <i data-lucide="mail-check" class="w-3.5 h-3.5"></i> Order Submitted via Web3Forms &amp; Saved
+            </span>
+            <h2 class="font-serif-lux text-2xl sm:text-3xl font-bold mt-2 mb-1">Complete Payment via QR Code</h2>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Order ID: <strong id="confirmedOrderId" class="gold-gradient-text text-base"></strong>
+            </p>
           </div>
-          <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Order Confirmed</span>
-          <h2 class="font-serif-lux text-3xl font-bold mt-1 mb-2">Thank You for Your Order!</h2>
-          <p class="text-sm mb-4" style="color: var(--text-secondary);">
-            Your order <strong id="confirmedOrderId" class="gold-gradient-text"></strong> has been registered with NASEEB FURNITURE.
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-            <a id="confirmedWhatsAppLink" href="#" target="_blank" rel="noopener" class="btn-gold px-6 py-3 rounded-xl text-xs font-bold inline-flex items-center gap-2">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Send Order on WhatsApp</span>
-            </a>
-            <button type="button" data-route="orders" class="btn-outline-lux px-6 py-3 rounded-xl text-xs font-bold cursor-pointer">
-              View My Orders
-            </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Payment QR Code Card -->
+            <div class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-4">
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--gold-2);">STEP 1 &bull; SCAN &amp; PAY</span>
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl p-3 bg-white border-2 flex flex-col items-center justify-center shadow-lg overflow-hidden" style="border-color: var(--gold-2);">
+                <img id="checkoutPaymentQrImg" src="" alt="Payment QR Code" class="w-full h-full object-contain hidden" />
+                <!-- Placeholder when Admin hasn't uploaded QR yet -->
+                <div id="checkoutQrPlaceholder" class="flex flex-col items-center justify-center text-slate-800 p-3">
+                  <i data-lucide="qr-code" class="w-24 h-24 text-slate-900 mb-2"></i>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Payment QR Slot</p>
+                  <p class="text-[10px] text-slate-500 mt-1">Admin QR will display here once uploaded in Settings</p>
+                </div>
+              </div>
+
+              <div class="w-full p-3 rounded-xl surface-secondary border" style="border-color: var(--border-subtle);">
+                <p class="text-[11px]" style="color: var(--text-muted);">Total Payable Amount</p>
+                <p id="confirmedPayableAmount" class="text-2xl font-bold gold-gradient-text">₹0</p>
+                <p id="confirmedUpiIdText" class="text-[11px] font-semibold mt-1" style="color: var(--text-secondary);"></p>
+              </div>
+              <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+                Pay via GPay, PhonePe, Paytm or any UPI app and keep the payment screenshot ready to send on WhatsApp.
+              </p>
+            </div>
+
+            <!-- Right: Copyable Order Criteria + Direct WhatsApp -->
+            <div class="lg:col-span-7 surface-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--gold-2);">STEP 2 &bull; COPY CRITERIA &amp; WHATSAPP</span>
+                  <button id="copyOrderCriteriaBtn" type="button" class="btn-outline-lux px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy All Details</span>
+                  </button>
+                </div>
+
+                <p class="text-xs" style="color: var(--text-secondary);">
+                  Neeche diye gaye complete order details copy karein aur WhatsApp par paste karke payment screenshot ke saath bhej dein:
+                </p>
+
+                <textarea
+                  id="orderCriteriaTextBox"
+                  readonly
+                  rows="11"
+                  class="lux-input w-full rounded-2xl p-4 text-xs font-mono leading-relaxed resize-none"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <button id="copyAndOpenWhatsAppBtn" type="button" class="btn-gold py-3.5 px-5 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Copy &amp; Open WhatsApp</span>
+                </button>
+                <a id="confirmedWhatsAppLink" href="#" target="_blank" rel="noopener" class="py-3.5 px-5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors inline-flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Direct WhatsApp Message</span>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
+                <button type="button" data-route="orders" class="text-xs font-bold gold-gradient-text hover:underline cursor-pointer inline-flex items-center gap-1">
+                  <i data-lucide="truck" class="w-3.5 h-3.5" style="color: var(--gold-2);"></i>
+                  <span>Track My Order Status</span>
+                </button>
+                <button type="button" data-route="shop" class="text-xs font-semibold hover:underline cursor-pointer" style="color: var(--text-muted);">
+                  Continue Shopping &rarr;
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 2-Column Checkout Layout (Stacks cleanly on mobile) -->
+        <!-- 2-Column Checkout Layout -->
         <div id="cartMainLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          <div class="lg:col-span-7 space-y-3.5">
+          <!-- Left: Cart Items + Delivery Distance Calculator -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif-lux text-xl font-bold">Your Selected Sofas</h2>
+              <button type="button" data-route="shop" class="text-xs font-semibold hover:underline cursor-pointer" style="color: var(--gold-2);">+ Add More</button>
+            </div>
             <div id="cartPageItems" class="space-y-3.5"></div>
+
+            <!-- KM-Based Delivery Charge Calculator Card -->
+            <div class="surface-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h3 class="font-serif-lux text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="map-pinned" class="w-4 h-4" style="color: var(--gold-2);"></i>
+                    <span>Delivery Distance Calculator (KM)</span>
+                  </h3>
+                  <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                    From Factory: Kaliachak, Malda &bull; Rate: <strong id="displayRatePerKm" style="color: var(--gold-2);">₹25/km</strong>
+                    <span id="displayFreeKmInfo"></span>
+                  </p>
+                </div>
+                <button id="detectDistanceBtn" type="button" class="btn-outline-lux px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5">
+                  <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i>
+                  <span>Auto-Detect KM</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div>
+                  <label for="chkDistanceKm" class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Distance from Kaliachak, Malda (in KM) *</label>
+                  <div class="relative">
+                    <input id="chkDistanceKm" type="number" min="1" max="2500" step="1" value="10" class="lux-input w-full pl-3.5 pr-12 py-2.5 rounded-xl text-sm font-bold" />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold opacity-60">KM</span>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl surface-secondary border flex items-center justify-between" style="border-color: var(--border-subtle);">
+                  <span class="text-xs" style="color: var(--text-secondary);">Estimated Delivery:</span>
+                  <span id="kmCalcChargePreview" class="text-base font-bold gold-gradient-text">₹250</span>
+                </div>
+              </div>
+
+              <!-- Quick KM Preset Chips -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-semibold mr-1" style="color: var(--text-muted);">Quick KM:</span>
+                <button type="button" data-km-preset="5" class="km-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold lux-input cursor-pointer">5 km</button>
+                <button type="button" data-km-preset="15" class="km-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold lux-input cursor-pointer">15 km</button>
+                <button type="button" data-km-preset="30" class="km-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold lux-input cursor-pointer">30 km</button>
+                <button type="button" data-km-preset="60" class="km-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold lux-input cursor-pointer">60 km</button>
+                <button type="button" data-km-preset="120" class="km-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold lux-input cursor-pointer">120 km</button>
+              </div>
+              <p id="gpsStatusMsg" class="text-[11px] hidden" style="color: var(--gold-2);"></p>
+            </div>
           </div>
 
-          <div class="lg:col-span-5">
+          <!-- Right: Order Summary + Coupons + Exact Address Form -->
+          <div class="lg:col-span-6">
             <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
-              <h2 class="font-serif-lux text-xl font-bold">Order Summary</h2>
+              <h2 class="font-serif-lux text-xl font-bold">Order Summary &amp; Exact Address</h2>
 
               <!-- Coupon Code Input + Clickable Available Offers -->
               <div class="space-y-2.5">
@@ -927,14 +1050,12 @@
                   <button id="applyPromoBtn" type="button" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0">Apply</button>
                 </div>
 
-                <!-- Applied Coupon Badge -->
                 <div id="appliedCouponBanner" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-600 dark:text-emerald-400">
                   <span id="appliedCouponText" class="font-semibold"></span>
                   <button id="removeCouponBtn" type="button" class="text-[11px] font-bold underline cursor-pointer">Remove</button>
                 </div>
                 <p id="promoErrorMsg" class="text-[11px] text-rose-500 hidden"></p>
 
-                <!-- Clickable Available Offers Pills (Synced Live from Admin Coupons) -->
                 <div id="availableOffersWrap" class="pt-1">
                   <p class="text-[11px] font-semibold mb-2 flex items-center gap-1.5" style="color: var(--text-muted);">
                     <i data-lucide="ticket-percent" class="w-3.5 h-3.5" style="color: var(--gold-2);"></i>
@@ -944,10 +1065,13 @@
                 </div>
               </div>
 
-              <!-- Totals -->
+              <!-- Price Breakdown -->
               <div class="space-y-2 text-sm border-y py-4" style="border-color: var(--border-subtle);">
                 <div class="flex justify-between"><span style="color: var(--text-secondary);">Subtotal</span><span id="sumSubtotal" class="font-semibold">₹0</span></div>
-                <div class="flex justify-between"><span style="color: var(--text-secondary);">Delivery (Free above ₹30,000)</span><span id="sumDelivery" class="font-semibold">₹0</span></div>
+                <div class="flex justify-between">
+                  <span id="sumDeliveryLabel" style="color: var(--text-secondary);">Delivery Charge (10 km)</span>
+                  <span id="sumDelivery" class="font-semibold">₹0</span>
+                </div>
                 <div id="sumDiscountRow" class="hidden flex justify-between text-emerald-500 font-medium">
                   <span id="sumDiscountLabel">Coupon Discount</span>
                   <span id="sumDiscount">-₹0</span>
@@ -958,25 +1082,67 @@
                 </div>
               </div>
 
-              <!-- Delivery Details Form -->
+              <!-- Exact Delivery Address Form (Connected to Web3Forms) -->
               <form id="checkoutForm" class="space-y-3">
                 <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--gold-2);">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Delivery Details
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Exact Delivery Address &amp; Contact
                 </h3>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input id="chkName" type="text" required placeholder="Full Name *" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
-                  <input id="chkPhone" type="tel" required placeholder="Phone Number *" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Full Name *</label>
+                    <input id="chkName" type="text" required placeholder="e.g. Rahul Sharma" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Mobile Number *</label>
+                    <input id="chkPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit Phone No." class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
                 </div>
-                <input id="chkAddress" type="text" required placeholder="Full Street Address *" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
-                <div class="grid grid-cols-2 gap-3">
-                  <input id="chkCity" type="text" required placeholder="City *" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
-                  <input id="chkPin" type="text" required placeholder="Pincode *" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">WhatsApp / Alternate Number</label>
+                    <input id="chkAltPhone" type="tel" placeholder="Optional WhatsApp No." class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">House / Flat / Building No. *</label>
+                    <input id="chkHouseNo" type="text" required placeholder="e.g. House 42, 2nd Floor" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
                 </div>
-                <input id="chkNote" type="text" placeholder="Custom Fabric / Color Note (Optional)" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Exact Street / Para / Village / Locality *</label>
+                  <input id="chkAddress" type="text" required placeholder="Complete Street, Road, Area Name" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                </div>
+
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Nearby Landmark *</label>
+                  <input id="chkLandmark" type="text" required placeholder="e.g. Near Kaliachak College / Masjid / Petrol Pump" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">City / Town *</label>
+                    <input id="chkCity" type="text" required placeholder="Malda" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">State *</label>
+                    <input id="chkState" type="text" required value="West Bengal" placeholder="State" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Pincode *</label>
+                    <input id="chkPin" type="text" required pattern="[0-9]{6}" maxlength="6" placeholder="732201" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide block mb-1" style="color: var(--text-muted);">Custom Fabric / Color / Dimension Note</label>
+                  <input id="chkNote" type="text" placeholder="Any customization request (Optional)" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                </div>
 
                 <button id="placeOrderBtn" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold cursor-pointer mt-2 inline-flex items-center justify-center gap-2">
-                  <i data-lucide="check-circle" class="w-4 h-4"></i>
-                  <span>Confirm &amp; Place Order</span>
+                  <i data-lucide="qr-code" class="w-4 h-4"></i>
+                  <span>Submit Order &amp; Proceed to Payment QR</span>
                 </button>
               </form>
             </div>
@@ -986,12 +1152,12 @@
     </section>
 
     <!-- ==========================================================
-         PAGE 5: MY ORDERS PAGE
+         PAGE 5: MY ORDERS & LIVE TRACKING PAGE
          ========================================================== -->
     <section id="page-orders" class="spa-page">
       <div class="surface-secondary border-b py-7" style="border-color: var(--border-subtle);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <span class="text-[11px] font-bold tracking-[0.24em] uppercase" style="color: var(--gold-2);">ORDER TRACKING</span>
+          <span class="text-[11px] font-bold tracking-[0.24em] uppercase" style="color: var(--gold-2);">LIVE ORDER TRACKING</span>
           <h1 class="font-serif-lux section-title-fluid font-bold mt-1">My Orders</h1>
         </div>
       </div>
@@ -1058,10 +1224,15 @@
                 <input id="profInputName" type="text" placeholder="Full Name" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
                 <input id="profInputPhone" type="tel" placeholder="Phone Number" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
               </div>
-              <input id="profInputAddress" type="text" placeholder="Full Address" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
-              <div class="grid grid-cols-2 gap-3">
-                <input id="profInputCity" type="text" placeholder="City" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
-                <input id="profInputPin" type="text" placeholder="Pincode" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="profInputHouseNo" type="text" placeholder="House / Flat No." class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+                <input id="profInputLandmark" type="text" placeholder="Nearby Landmark" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+              </div>
+              <input id="profInputAddress" type="text" placeholder="Street / Area / Locality" class="lux-input px-3.5 py-2.5 rounded-xl text-xs w-full" />
+              <div class="grid grid-cols-3 gap-3">
+                <input id="profInputCity" type="text" placeholder="City" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
+                <input id="profInputState" type="text" placeholder="State" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
+                <input id="profInputPin" type="text" placeholder="Pincode" class="lux-input px-3 py-2.5 rounded-xl text-xs w-full" />
               </div>
               <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
                 Save Delivery Details
@@ -1079,7 +1250,8 @@
     </section>
 
     <!-- ==========================================================
-         PAGE 7: STRICTLY AUTHORIZED ADMIN PANEL (PRODUCTS + COUPONS + ORDERS)
+         PAGE 7: STRICTLY AUTHORIZED ADMIN PANEL
+         (PRODUCTS + COUPONS + ORDERS/TRACKING/NOTIFICATIONS + SETTINGS)
          ========================================================== -->
     <section id="page-admin" class="spa-page">
       <!-- Access Denied Guard -->
@@ -1104,26 +1276,48 @@
           <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.22em] uppercase text-emerald-500">
-                <i data-lucide="radio" class="w-3.5 h-3.5"></i> LIVE FIRESTORE SYNC
+                <i data-lucide="radio" class="w-3.5 h-3.5"></i> LIVE FIRESTORE SYNC &amp; ALERTS
               </span>
               <h1 class="font-serif-lux text-2xl sm:text-3xl font-bold mt-1">NASEEB Admin Studio</h1>
             </div>
-            <!-- 3 Admin Tabs (Scrollable on small phones) -->
+
+            <!-- 4 Admin Tabs -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button id="tabAdminProducts" type="button" class="btn-gold px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
                 <i data-lucide="sofa" class="w-3.5 h-3.5"></i> Products
               </button>
-              <button id="tabAdminCoupons" type="button" class="btn-outline-lux px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
-                <i data-lucide="ticket-percent" class="w-3.5 h-3.5"></i> Coupons &amp; Offers
+              <button id="tabAdminOrders" type="button" class="btn-outline-lux relative px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
+                <i data-lucide="package" class="w-3.5 h-3.5"></i> Orders &amp; Tracking
+                <span id="tabOrdersUnreadBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
               </button>
-              <button id="tabAdminOrders" type="button" class="btn-outline-lux px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
-                <i data-lucide="package" class="w-3.5 h-3.5"></i> Orders
+              <button id="tabAdminCoupons" type="button" class="btn-outline-lux px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
+                <i data-lucide="ticket-percent" class="w-3.5 h-3.5"></i> Coupons
+              </button>
+              <button id="tabAdminSettings" type="button" class="btn-outline-lux px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i> Delivery &amp; QR
               </button>
             </div>
           </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+          <!-- LIVE NEW-ORDER NOTIFICATION BANNER IN ADMIN -->
+          <div id="adminNotifAlertBar" class="hidden rounded-2xl p-4 border bg-rose-500/10 border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 notif-pulse">
+                <i data-lucide="bell-ring" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p id="adminNotifTitle" class="text-sm font-bold text-rose-600 dark:text-rose-400">New Order Notification!</p>
+                <p id="adminNotifSub" class="text-xs" style="color: var(--text-secondary);">You have unread customer orders awaiting confirmation.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="adminViewNewOrdersBtn" type="button" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">View Orders</button>
+              <button id="adminMarkAllReadBtn" type="button" class="btn-outline-lux px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Mark Read</button>
+            </div>
+          </div>
+
           <!-- TAB 1: PRODUCTS MANAGER -->
           <div id="adminProductsView" class="grid grid-cols-1 lg:grid-cols-12 gap-7">
             <form id="adminProductForm" class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-3.5 h-fit">
@@ -1177,7 +1371,30 @@
             </div>
           </div>
 
-          <!-- TAB 2: COUPONS & OFFERS MANAGER (NEW) -->
+          <!-- TAB 2: ORDERS & LIVE TRACKING MANAGER -->
+          <div id="adminOrdersView" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-lux text-xl font-bold">Customer Orders &amp; Tracking (<span id="admOrdersCount">0</span>)</h2>
+                <p class="text-xs" style="color: var(--text-muted);">Manage order status, payment verification, vehicle/tracking ID, and live customer updates.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="adminOrderFilterStatus" class="lux-input px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                  <option value="All">Filter: All Orders</option>
+                  <option value="Placed">Placed</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Crafting">Crafting</option>
+                  <option value="Quality Check">Quality Check</option>
+                  <option value="Out for Delivery">Out for Delivery</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div id="admOrdersList" class="space-y-4"></div>
+          </div>
+
+          <!-- TAB 3: COUPONS & OFFERS MANAGER -->
           <div id="adminCouponsView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-7">
             <form id="adminCouponForm" class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4 h-fit">
               <div>
@@ -1231,10 +1448,61 @@
             </div>
           </div>
 
-          <!-- TAB 3: CUSTOMER ORDERS MANAGER -->
-          <div id="adminOrdersView" class="hidden space-y-4">
-            <h2 class="font-serif-lux text-xl font-bold">All Customer Orders</h2>
-            <div id="admOrdersList" class="space-y-4"></div>
+          <!-- TAB 4: DELIVERY RATE & PAYMENT QR SETTINGS -->
+          <div id="adminSettingsView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <form id="adminSettingsForm" class="lg:col-span-7 surface-card rounded-2xl p-6 space-y-5">
+              <div>
+                <h2 class="font-serif-lux text-xl font-bold">Delivery Rate (Per KM) &amp; Payment QR</h2>
+                <p class="text-xs mt-0.5" style="color: var(--text-muted);">Changes sync live across all customer checkouts instantly.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Rate Per KM (₹) *</label>
+                  <input id="setRatePerKm" type="number" min="0" required value="25" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Base Charge (₹)</label>
+                  <input id="setBaseCharge" type="number" min="0" value="0" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Free Delivery Within (KM)</label>
+                  <input id="setFreeKm" type="number" min="0" value="0" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs font-bold" />
+                </div>
+              </div>
+
+              <div class="border-t pt-4 space-y-3" style="border-color: var(--border-subtle);">
+                <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--gold-2);">Payment QR Code &amp; UPI Details</h3>
+                <div>
+                  <label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">UPI ID / Merchant Name (Shown below QR)</label>
+                  <input id="setUpiId" type="text" placeholder="e.g. naseebfurniture@okaxis" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+                </div>
+
+                <div class="p-3.5 rounded-xl surface-secondary border space-y-2.5" style="border-color: var(--border-subtle);">
+                  <label class="text-[11px] font-semibold block" style="color: var(--text-secondary);">Upload Payment QR Photo (PhonePe / GPay / Paytm)</label>
+                  <input id="setQrFileInput" type="file" accept="image/*" class="block w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-black cursor-pointer" />
+                  <input id="setQrUrlInput" type="url" placeholder="Or paste Payment QR image URL..." class="lux-input w-full px-3 py-2 rounded-lg text-xs" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gold w-full py-3 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Save Delivery &amp; QR Settings</span>
+              </button>
+            </form>
+
+            <!-- Live QR Preview Card -->
+            <div class="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--gold-2);">LIVE CUSTOMER QR PREVIEW</span>
+              <div class="w-52 h-52 rounded-2xl p-3 bg-white border-2 flex items-center justify-center overflow-hidden" style="border-color: var(--gold-2);">
+                <img id="adminQrPreviewImg" src="" alt="QR Preview" class="w-full h-full object-contain hidden" />
+                <div id="adminQrPlaceholder" class="text-slate-700 text-xs flex flex-col items-center">
+                  <i data-lucide="qr-code" class="w-16 h-16 mb-2 text-slate-900"></i>
+                  <span class="font-bold">No QR Uploaded Yet</span>
+                </div>
+              </div>
+              <p id="adminUpiPreview" class="text-xs font-semibold" style="color: var(--text-secondary);">Upload your QR anytime when ready.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1285,8 +1553,8 @@
     <button type="button" data-route="shop" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer">
       <i data-lucide="store" class="w-5 h-5"></i><span>Shop</span>
     </button>
-    <button type="button" data-route="showcase" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer">
-      <i data-lucide="box" class="w-5 h-5"></i><span>3D View</span>
+    <button type="button" data-route="orders" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer">
+      <i data-lucide="truck" class="w-5 h-5"></i><span>Orders</span>
     </button>
     <button type="button" data-route="cart" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer">
       <span class="relative">
@@ -1360,7 +1628,7 @@
   <div id="toastBox" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full text-xs font-semibold shadow-2xl border max-w-[90vw] text-center" style="background: var(--bg-card); border-color: var(--gold-2); color: var(--text-primary);"></div>
 
   <!-- ============================================================
-       8. APPLICATION LOGIC (FIREBASE v10 + MULTI-PAGE SPA + COUPONS)
+       8. APPLICATION LOGIC (FIREBASE v10 + WEB3FORMS + KM DELIVERY + TRACKING)
        ============================================================ -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -1388,7 +1656,7 @@
     const refreshIcons = () => { if (window.lucide) window.lucide.createIcons(); };
 
     /* ------------------------------------------------------------
-       1. EXACT FIREBASE CONFIGURATION
+       1. CONFIGURATION (FIREBASE + WEB3FORMS + FACTORY ORIGIN)
        ------------------------------------------------------------ */
     const firebaseConfig = {
       apiKey: "AIzaSyCBQSipwDm7CUZktA2lIpaojrhKnH7clQg",
@@ -1400,20 +1668,35 @@
       measurementId: "G-BHCRCEZM29"
     };
 
+    const WEB3FORMS_ACCESS_KEY = "d5f1f42c-4d3f-4524-a3f6-a17426cd8bd2";
+    const WHATSAPP_NUM = "919733449336";
+
+    // Factory origin: Kaliachak, Malda, West Bengal (for GPS KM calculation)
+    const FACTORY_COORDS = { lat: 24.8639, lng: 88.0150 };
+
+    // Optional fallback QR URL in code (You can also upload/update it directly inside Admin -> Delivery & QR!)
+    const DEFAULT_STORE_SETTINGS = {
+      ratePerKm: 25,
+      baseCharge: 0,
+      freeKm: 0,
+      upiId: "NASEEB FURNITURE (UPI QR)",
+      qrImage: "" // Paste QR image URL here OR upload directly from Admin Panel -> Delivery & QR
+    };
+
     const AUTHORIZED_ADMINS = [
       "xdimaginary@gmail.com",
       "naseebakbtar2002@gmail.com"
     ];
 
-    const WHATSAPP_NUM = "919733449336";
     const KEYS = {
-      products: "nf_products_v4",
-      coupons: "nf_coupons_v4",
-      cart: "nf_cart_v4",
-      orders: "nf_orders_v4",
-      wishlist: "nf_wishlist_v4",
-      profile: "nf_profile_v4",
-      theme: "nf_theme_v4"
+      products: "nf_products_v5",
+      coupons: "nf_coupons_v5",
+      cart: "nf_cart_v5",
+      orders: "nf_orders_v5",
+      wishlist: "nf_wishlist_v5",
+      profile: "nf_profile_v5",
+      settings: "nf_settings_v5",
+      theme: "nf_theme_v5"
     };
 
     let app, auth, db, provider;
@@ -1492,6 +1775,8 @@
     let orders = JSON.parse(localStorage.getItem(KEYS.orders) || "[]");
     let wishlist = JSON.parse(localStorage.getItem(KEYS.wishlist) || "[]");
     let savedProfile = JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
+    let storeSettings = { ...DEFAULT_STORE_SETTINGS, ...(JSON.parse(localStorage.getItem(KEYS.settings) || "{}")) };
+
     let currentUser = null;
     let activeRoute = "home";
     let shopCategory = "All";
@@ -1500,10 +1785,15 @@
     let appliedCoupon = null;
     let autoOrbit = true;
     let adminCompressedImg = "";
+    let adminCompressedQr = "";
     let currentInspectProduct = null;
     let inspectQty = 1;
     let inspectSpotlight = true;
     let guestDismissedLogin = false;
+    let ordersSnapshotInitialized = false;
+    let knownOrderIds = new Set(orders.map((o) => o.orderId));
+    let lastCriteriaText = "";
+    let lastWhatsAppUrl = "";
 
     const fmtINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
     const calcOff = (p, m) => (!m || m <= p ? 0 : Math.round(((m - p) / m) * 100));
@@ -1518,7 +1808,46 @@
       toastTimer = setTimeout(() => {
         box.classList.add("hidden");
         box.classList.remove("toast-anim");
-      }, 3000);
+      }, 3200);
+    }
+
+    // Subtle notification chime for Admin when a new order arrives
+    function playAdminOrderChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [880, 1174.66];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }
     }
 
     /* ------------------------------------------------------------
@@ -1695,6 +2024,7 @@
           navIcon?.classList.remove("hidden");
           navLabel.textContent = "Profile";
         }
+        updateAdminNotificationsUI();
         renderProfilePage();
         if (activeRoute === "admin") renderAdminPage();
         refreshIcons();
@@ -1702,8 +2032,33 @@
     }
 
     /* ------------------------------------------------------------
-       9. FIRESTORE LIVE SYNC (PRODUCTS, COUPONS, ORDERS)
+       9. FIRESTORE LIVE SYNC (PRODUCTS, COUPONS, ORDERS + NOTIFS, SETTINGS)
        ------------------------------------------------------------ */
+    function updateAdminNotificationsUI() {
+      const unread = orders.filter((o) => o.seenByAdmin === false);
+      const count = unread.length;
+
+      const navBadge = document.getElementById("navAdminNotifBadge");
+      const tabBadge = document.getElementById("tabOrdersUnreadBadge");
+      const alertBar = document.getElementById("adminNotifAlertBar");
+
+      if (isAdmin(currentUser) && count > 0) {
+        navBadge.textContent = count;
+        navBadge.classList.remove("hidden");
+        tabBadge.textContent = count;
+        tabBadge.classList.remove("hidden");
+        alertBar.classList.remove("hidden");
+        document.getElementById("adminNotifTitle").textContent = `${count} New Order${count > 1 ? "s" : ""} Received!`;
+        const latest = unread[0];
+        document.getElementById("adminNotifSub").textContent =
+          `Latest: ${latest.orderId} by ${latest.customerName} (${fmtINR(latest.total)}) — ${latest.distanceKm || 0} km`;
+      } else {
+        navBadge.classList.add("hidden");
+        tabBadge.classList.add("hidden");
+        alertBar.classList.add("hidden");
+      }
+    }
+
     function initFirestoreListeners() {
       if (!db) return;
       try {
@@ -1724,13 +2079,33 @@
           }
         }, () => {});
 
-        onSnapshot(query(collection(db, "naseeb_orders"), orderBy("createdAt", "desc")), (snap) => {
-          if (!snap.empty) {
-            orders = snap.docs.map((d) => ({ docId: d.id, ...d.data() }));
-            localStorage.setItem(KEYS.orders, JSON.stringify(orders));
-            renderOrdersPage();
-            if (activeRoute === "admin") renderAdminOrders();
+        onSnapshot(doc(db, "naseeb_settings", "store"), (snap) => {
+          if (snap.exists()) {
+            storeSettings = { ...DEFAULT_STORE_SETTINGS, ...snap.data() };
+            localStorage.setItem(KEYS.settings, JSON.stringify(storeSettings));
+            if (activeRoute === "cart") renderCartPage();
+            if (activeRoute === "admin") renderAdminSettings();
           }
+        }, () => {});
+
+        onSnapshot(query(collection(db, "naseeb_orders"), orderBy("createdAt", "desc")), (snap) => {
+          const liveOrders = snap.docs.map((d) => ({ docId: d.id, ...d.data() }));
+          if (ordersSnapshotInitialized && isAdmin(currentUser)) {
+            const newlyArrived = liveOrders.filter((o) => !knownOrderIds.has(o.orderId));
+            if (newlyArrived.length > 0) {
+              playAdminOrderChime();
+              showToast(`New Order Alert: ${newlyArrived[0].orderId} (${fmtINR(newlyArrived[0].total)})!`);
+            }
+          }
+          if (liveOrders.length > 0) {
+            orders = liveOrders;
+            localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+            knownOrderIds = new Set(orders.map((o) => o.orderId));
+          }
+          ordersSnapshotInitialized = true;
+          updateAdminNotificationsUI();
+          renderOrdersPage();
+          if (activeRoute === "admin") renderAdminOrders();
         }, () => {});
       } catch (e) {}
     }
@@ -1946,8 +2321,70 @@
     });
 
     /* ------------------------------------------------------------
-       12. CART, COUPONS ENGINE & CHECKOUT
+       12. CART, KM DELIVERY CALCULATOR, COUPONS & WEB3FORMS CHECKOUT
        ------------------------------------------------------------ */
+    function calcKmDeliveryCharge(sub, km) {
+      if (sub <= 0) return 0;
+      const dist = Math.max(0, Number(km) || 0);
+      const freeKm = Math.max(0, Number(storeSettings.freeKm) || 0);
+      const rate = Math.max(0, Number(storeSettings.ratePerKm) || 0);
+      const base = Math.max(0, Number(storeSettings.baseCharge) || 0);
+      if (dist <= freeKm) return 0;
+      const chargeableKm = dist - freeKm;
+      return Math.round(base + chargeableKm * rate);
+    }
+
+    // Haversine formula with ~1.25x road factor from Kaliachak, Malda
+    function haversineRoadKm(lat1, lon1, lat2, lon2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.max(1, Math.round(straightKm * 1.25));
+    }
+
+    document.getElementById("detectDistanceBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("gpsStatusMsg");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "GPS not supported on this browser. Please enter KM manually.";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+      statusEl.textContent = "Detecting your live location from Kaliachak, Malda...";
+      statusEl.classList.remove("hidden");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const km = haversineRoadKm(
+            FACTORY_COORDS.lat,
+            FACTORY_COORDS.lng,
+            pos.coords.latitude,
+            pos.coords.longitude
+          );
+          document.getElementById("chkDistanceKm").value = km;
+          statusEl.textContent = `Detected approx. ${km} km road distance from Kaliachak, Malda.`;
+          renderCartPage();
+          showToast(`Distance set to ${km} km!`);
+        },
+        () => {
+          statusEl.textContent = "Location permission denied. Please enter approximate KM manually.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    document.getElementById("chkDistanceKm").addEventListener("input", () => renderCartPage());
+    document.querySelectorAll(".km-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("chkDistanceKm").value = btn.dataset.kmPreset;
+        renderCartPage();
+      });
+    });
+
     function updateCartBadges() {
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -2106,10 +2543,17 @@
         });
       }
 
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const del = sub === 0 || sub >= 30000 ? 0 : 1499;
+      // Delivery KM calculations
+      const kmVal = Math.max(0, Number(document.getElementById("chkDistanceKm").value) || 0);
+      document.getElementById("displayRatePerKm").textContent = `₹${storeSettings.ratePerKm}/km`;
+      document.getElementById("displayFreeKmInfo").textContent =
+        storeSettings.freeKm > 0 ? ` • First ${storeSettings.freeKm} km FREE` : "";
 
-      // Re-validate applied coupon against current subtotal
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const del = calcKmDeliveryCharge(sub, kmVal);
+      const previewDel = calcKmDeliveryCharge(1, kmVal); // Show estimate even if cart empty
+      document.getElementById("kmCalcChargePreview").textContent = previewDel === 0 ? "FREE" : fmtINR(previewDel);
+
       if (appliedCoupon && sub < (appliedCoupon.minOrder || 0)) appliedCoupon = null;
       const disc = computeCouponDiscount(sub);
       const grand = Math.max(0, sub + del - disc);
@@ -2125,29 +2569,95 @@
       }
 
       document.getElementById("sumSubtotal").textContent = fmtINR(sub);
-      document.getElementById("sumDelivery").textContent = del === 0 ? "FREE" : fmtINR(del);
+      document.getElementById("sumDeliveryLabel").textContent = `Delivery Charge (${kmVal} km × ₹${storeSettings.ratePerKm}/km)`;
+      document.getElementById("sumDelivery").textContent = sub === 0 ? "₹0" : (del === 0 ? "FREE" : fmtINR(del));
       document.getElementById("sumDiscountRow").classList.toggle("hidden", disc === 0);
       document.getElementById("sumDiscountLabel").textContent = appliedCoupon ? `Coupon (${appliedCoupon.code})` : "Discount";
       document.getElementById("sumDiscount").textContent = `-${fmtINR(disc)}`;
       document.getElementById("sumGrandTotal").textContent = fmtINR(grand);
 
+      // Auto-fill saved address fields
       if (savedProfile.name && !document.getElementById("chkName").value) document.getElementById("chkName").value = savedProfile.name;
       if (savedProfile.phone && !document.getElementById("chkPhone").value) document.getElementById("chkPhone").value = savedProfile.phone;
+      if (savedProfile.houseNo && !document.getElementById("chkHouseNo").value) document.getElementById("chkHouseNo").value = savedProfile.houseNo;
+      if (savedProfile.landmark && !document.getElementById("chkLandmark").value) document.getElementById("chkLandmark").value = savedProfile.landmark;
       if (savedProfile.address && !document.getElementById("chkAddress").value) document.getElementById("chkAddress").value = savedProfile.address;
       if (savedProfile.city && !document.getElementById("chkCity").value) document.getElementById("chkCity").value = savedProfile.city;
+      if (savedProfile.state && !document.getElementById("chkState").value) document.getElementById("chkState").value = savedProfile.state;
       if (savedProfile.pin && !document.getElementById("chkPin").value) document.getElementById("chkPin").value = savedProfile.pin;
       refreshIcons();
     }
+
+    // Build formatted copy-paste criteria text for WhatsApp
+    function buildOrderCriteriaText(o) {
+      const itemLines = o.items
+        .map((x, idx) => `${idx + 1}. ${x.name} (Qty: ${x.qty}) — ${fmtINR(x.price * x.qty)}`)
+        .join("\n");
+
+      return [
+        `👑 *NASEEB FURNITURE — NEW ORDER*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `🆔 *Order ID:* ${o.orderId}`,
+        `📅 *Date:* ${o.dateStr}`,
+        ``,
+        `👤 *Customer Name:* ${o.customerName}`,
+        `📞 *Phone:* ${o.phone}`,
+        o.altPhone ? `💬 *WhatsApp/Alt:* ${o.altPhone}` : null,
+        `🏠 *Exact Address:* ${o.houseNo}, ${o.streetAddress}`,
+        `📍 *Landmark:* ${o.landmark}`,
+        `🌆 *City/State/Pin:* ${o.city}, ${o.state} - ${o.pincode}`,
+        `🚚 *Distance:* ${o.distanceKm} km (from Kaliachak, Malda)`,
+        o.note ? `📝 *Custom Note:* ${o.note}` : null,
+        ``,
+        `🛋️ *Ordered Items:*`,
+        itemLines,
+        ``,
+        `💰 *Payment Breakdown:*`,
+        `• Subtotal: ${fmtINR(o.subtotal)}`,
+        `• Delivery (${o.distanceKm} km): ${o.deliveryCharge === 0 ? "FREE" : fmtINR(o.deliveryCharge)}`,
+        o.couponCode ? `• Coupon (${o.couponCode}): -${fmtINR(o.discountAmount)}` : null,
+        `• *GRAND TOTAL: ${fmtINR(o.total)}*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `✅ I have submitted my order & am sharing my QR payment screenshot here.`
+      ].filter(Boolean).join("\n");
+    }
+
+    document.getElementById("copyOrderCriteriaBtn").addEventListener("click", async () => {
+      if (!lastCriteriaText) return;
+      const ok = await copyTextToClipboard(lastCriteriaText);
+      if (ok) showToast("All order details copied! Paste on WhatsApp.");
+    });
+
+    document.getElementById("copyAndOpenWhatsAppBtn").addEventListener("click", async () => {
+      if (lastCriteriaText) await copyTextToClipboard(lastCriteriaText);
+      showToast("Order details copied! Opening WhatsApp...");
+      if (lastWhatsAppUrl) window.open(lastWhatsAppUrl, "_blank", "noopener");
+    });
 
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!cart.length) { showToast("Your cart is empty."); return; }
 
+      const submitBtn = document.getElementById("placeOrderBtn");
+      const origBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Submitting Order...</span>`;
+      refreshIcons();
+
+      const distanceKm = Math.max(1, Number(document.getElementById("chkDistanceKm").value) || 1);
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const del = sub >= 30000 ? 0 : 1499;
+      const del = calcKmDeliveryCharge(sub, distanceKm);
       const disc = computeCouponDiscount(sub);
       const grand = Math.max(0, sub + del - disc);
       const orderId = `NF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const houseNo = document.getElementById("chkHouseNo").value.trim();
+      const streetAddress = document.getElementById("chkAddress").value.trim();
+      const landmark = document.getElementById("chkLandmark").value.trim();
+      const city = document.getElementById("chkCity").value.trim();
+      const state = document.getElementById("chkState").value.trim();
+      const pincode = document.getElementById("chkPin").value.trim();
+      const fullAddress = `${houseNo}, ${streetAddress}, Near ${landmark}, ${city}, ${state} - ${pincode}`;
 
       const orderObj = {
         orderId,
@@ -2155,45 +2665,113 @@
         userEmail: currentUser?.email || "guest",
         customerName: document.getElementById("chkName").value.trim(),
         phone: document.getElementById("chkPhone").value.trim(),
-        address: `${document.getElementById("chkAddress").value.trim()}, ${document.getElementById("chkCity").value.trim()} - ${document.getElementById("chkPin").value.trim()}`,
+        altPhone: document.getElementById("chkAltPhone").value.trim(),
+        houseNo,
+        streetAddress,
+        landmark,
+        city,
+        state,
+        pincode,
+        address: fullAddress,
+        distanceKm,
+        deliveryRatePerKm: storeSettings.ratePerKm,
+        deliveryCharge: del,
+        subtotal: sub,
         note: document.getElementById("chkNote").value.trim(),
         couponCode: appliedCoupon ? appliedCoupon.code : "",
         discountAmount: disc,
         items: [...cart],
         total: grand,
         status: "Placed",
+        paymentStatus: "Pending QR Verification",
+        trackingId: "",
+        estimatedDelivery: "",
+        trackingNote: "Order received. Waiting for QR payment confirmation.",
+        seenByAdmin: false,
         dateStr: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
         createdAt: Date.now()
       };
 
-      if (db) {
-        try { await addDoc(collection(db, "naseeb_orders"), orderObj); } catch (err) {}
+      // 1. Submit to Web3Forms API
+      try {
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Sofa Order ${orderId} — ${orderObj.customerName} (${fmtINR(grand)})`,
+            from_name: "NASEEB FURNITURE Store",
+            order_id: orderId,
+            customer_name: orderObj.customerName,
+            phone: orderObj.phone,
+            alternate_whatsapp: orderObj.altPhone || "N/A",
+            exact_address: fullAddress,
+            landmark: landmark,
+            delivery_distance_km: `${distanceKm} km`,
+            delivery_charge: fmtINR(del),
+            subtotal: fmtINR(sub),
+            coupon_applied: orderObj.couponCode ? `${orderObj.couponCode} (-${fmtINR(disc)})` : "None",
+            grand_total: fmtINR(grand),
+            custom_note: orderObj.note || "None",
+            ordered_items: orderObj.items.map((x) => `${x.name} x${x.qty} (${fmtINR(x.price * x.qty)})`).join(" | ")
+          })
+        });
+      } catch (err) {
+        console.warn("Web3Forms network note:", err);
       }
 
-      orders.unshift(orderObj);
-      localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+      // 2. Save to Firestore (Triggers live Admin Panel Notification!)
+      if (db) {
+        try {
+          const ref = await addDoc(collection(db, "naseeb_orders"), orderObj);
+          orderObj.docId = ref.id;
+        } catch (err) {}
+      }
+
+      // 3. Save locally & clear cart
+      if (!orders.some((o) => o.orderId === orderId)) {
+        orders.unshift(orderObj);
+        localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+      }
       cart = [];
       appliedCoupon = null;
       saveCart();
+      updateAdminNotificationsUI();
 
+      // 4. Render Post-Submit Payment QR + Copyable Criteria + WhatsApp Screen
       document.getElementById("confirmedOrderId").textContent = orderId;
-      const waText = encodeURIComponent(
-        `Hello NASEEB FURNITURE!\nOrder ID: ${orderId}\nName: ${orderObj.customerName}\nPhone: ${orderObj.phone}\nAddress: ${orderObj.address}\n` +
-        (orderObj.couponCode ? `Coupon: ${orderObj.couponCode} (-${fmtINR(disc)})\n` : "") +
-        `Total: ${fmtINR(grand)}\nItems:\n` +
-        orderObj.items.map((x) => `• ${x.name} x${x.qty} (${fmtINR(x.price * x.qty)})`).join("\n")
-      );
-      document.getElementById("confirmedWhatsAppLink").href = `https://wa.me/${WHATSAPP_NUM}?text=${waText}`;
+      document.getElementById("confirmedPayableAmount").textContent = fmtINR(grand);
+      document.getElementById("confirmedUpiIdText").textContent = storeSettings.upiId || "";
+
+      const qrImg = document.getElementById("checkoutPaymentQrImg");
+      const qrPh = document.getElementById("checkoutQrPlaceholder");
+      if (storeSettings.qrImage) {
+        qrImg.src = storeSettings.qrImage;
+        qrImg.classList.remove("hidden");
+        qrPh.classList.add("hidden");
+      } else {
+        qrImg.classList.add("hidden");
+        qrPh.classList.remove("hidden");
+      }
+
+      lastCriteriaText = buildOrderCriteriaText(orderObj);
+      document.getElementById("orderCriteriaTextBox").value = lastCriteriaText;
+      lastWhatsAppUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lastCriteriaText)}`;
+      document.getElementById("confirmedWhatsAppLink").href = lastWhatsAppUrl;
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origBtnHtml;
       document.getElementById("cartMainLayout").classList.add("hidden");
       document.getElementById("orderSuccessBox").classList.remove("hidden");
       refreshIcons();
-      showToast(`Order ${orderId} placed successfully!`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Order ${orderId} submitted! Scan QR & send details on WhatsApp.`);
     });
 
     /* ------------------------------------------------------------
-       13. MY ORDERS PAGE
+       13. MY ORDERS & LIVE TRACKING PAGE
        ------------------------------------------------------------ */
-    const ORDER_STEPS = ["Placed", "Crafting", "Quality Check", "Delivered"];
+    const ORDER_STEPS = ["Placed", "Confirmed", "Crafting", "Quality Check", "Out for Delivery", "Delivered"];
 
     function renderOrdersPage() {
       const container = document.getElementById("ordersListContainer");
@@ -2206,7 +2784,7 @@
           <div class="surface-card rounded-2xl p-10 text-center">
             <i data-lucide="package" class="w-10 h-10 mx-auto mb-3 opacity-40"></i>
             <p class="font-serif-lux text-2xl font-bold mb-1">No Orders Yet</p>
-            <p class="text-xs mb-5" style="color: var(--text-muted);">Once you place an order, track its workshop progress here.</p>
+            <p class="text-xs mb-5" style="color: var(--text-muted);">Once you place an order, track its live workshop &amp; delivery progress here.</p>
             <button type="button" data-route="shop" class="btn-gold px-6 py-3 rounded-xl text-xs font-bold cursor-pointer">Start Shopping</button>
           </div>
         `;
@@ -2216,7 +2794,8 @@
       }
 
       container.innerHTML = myOrders.map((o) => {
-        const stepIdx = Math.max(0, ORDER_STEPS.indexOf(o.status || "Placed"));
+        const isCancelled = o.status === "Cancelled";
+        const stepIdx = isCancelled ? -1 : Math.max(0, ORDER_STEPS.indexOf(o.status || "Placed"));
         const waTrack = encodeURIComponent(`Hello NASEEB FURNITURE, please share an update on my Order ${o.orderId}.`);
         return `
           <div class="surface-card rounded-2xl p-5 space-y-4">
@@ -2225,17 +2804,38 @@
                 <span class="font-serif-lux text-lg font-bold gold-gradient-text">${o.orderId}</span>
                 <span class="text-xs ml-2" style="color: var(--text-muted);">${o.dateStr || ""}</span>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--badge-bg); color: var(--gold-2);">${o.status || "Placed"}</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${o.paymentStatus === "Fully Paid" ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-600 dark:text-amber-300"}">
+                  ${o.paymentStatus || "Pending QR Verification"}
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${isCancelled ? "bg-rose-500/15 text-rose-500" : ""}" style="${isCancelled ? "" : "background: var(--badge-bg); color: var(--gold-2);"}">
+                  ${o.status || "Placed"}
+                </span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-2 text-center">
-              ${ORDER_STEPS.map((st, idx) => `
-                <div>
-                  <div class="h-1.5 rounded-full mb-1.5 ${idx <= stepIdx ? "bg-amber-400" : "bg-slate-400/25"}"></div>
-                  <span class="text-[10px] font-semibold ${idx <= stepIdx ? "" : "opacity-50"}">${st}</span>
-                </div>
-              `).join("")}
-            </div>
+            ${!isCancelled ? `
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+                ${ORDER_STEPS.map((st, idx) => `
+                  <div>
+                    <div class="h-1.5 rounded-full mb-1.5 ${idx <= stepIdx ? "bg-amber-400" : "bg-slate-400/25"}"></div>
+                    <span class="text-[10px] font-semibold leading-tight block ${idx <= stepIdx ? "" : "opacity-45"}">${st}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <!-- Live Tracking Updates Box (Managed from Admin Panel) -->
+            ${(o.trackingId || o.estimatedDelivery || o.trackingNote) ? `
+              <div class="p-3.5 rounded-xl surface-secondary border text-xs space-y-1" style="border-color: var(--border-gold);">
+                <p class="font-bold flex items-center gap-1.5" style="color: var(--gold-2);">
+                  <i data-lucide="truck" class="w-3.5 h-3.5"></i> Live Tracking Details
+                </p>
+                ${o.trackingId ? `<p><strong>Tracking / Vehicle Info:</strong> ${o.trackingId}</p>` : ""}
+                ${o.estimatedDelivery ? `<p><strong>Estimated Delivery:</strong> ${o.estimatedDelivery}</p>` : ""}
+                ${o.trackingNote ? `<p style="color: var(--text-secondary);"><strong>Latest Update:</strong> ${o.trackingNote}</p>` : ""}
+              </div>
+            ` : ""}
 
             <div class="space-y-1.5">
               ${(o.items || []).map((it) => `
@@ -2244,6 +2844,7 @@
                   <span class="font-semibold">${fmtINR(it.price * it.qty)}</span>
                 </div>
               `).join("")}
+              ${o.distanceKm ? `<div class="flex justify-between text-[11px]" style="color: var(--text-muted);"><span>Delivery (${o.distanceKm} km)</span><span>${o.deliveryCharge === 0 ? "FREE" : fmtINR(o.deliveryCharge)}</span></div>` : ""}
               ${o.couponCode ? `<div class="text-[11px] text-emerald-500 font-semibold">Coupon ${o.couponCode} applied (-${fmtINR(o.discountAmount)})</div>` : ""}
             </div>
 
@@ -2252,7 +2853,7 @@
               <div class="flex items-center gap-3">
                 <span class="text-base font-bold gold-gradient-text">${fmtINR(o.total)}</span>
                 <a href="https://wa.me/${WHATSAPP_NUM}?text=${waTrack}" target="_blank" rel="noopener" class="btn-outline-lux px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Track
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Support
                 </a>
               </div>
             </div>
@@ -2289,8 +2890,11 @@
 
       document.getElementById("profInputName").value = savedProfile.name || currentUser?.displayName || "";
       document.getElementById("profInputPhone").value = savedProfile.phone || "";
+      document.getElementById("profInputHouseNo").value = savedProfile.houseNo || "";
+      document.getElementById("profInputLandmark").value = savedProfile.landmark || "";
       document.getElementById("profInputAddress").value = savedProfile.address || "";
       document.getElementById("profInputCity").value = savedProfile.city || "";
+      document.getElementById("profInputState").value = savedProfile.state || "West Bengal";
       document.getElementById("profInputPin").value = savedProfile.pin || "";
 
       const wishGrid = document.getElementById("profileWishlistGrid");
@@ -2309,8 +2913,11 @@
       savedProfile = {
         name: document.getElementById("profInputName").value.trim(),
         phone: document.getElementById("profInputPhone").value.trim(),
+        houseNo: document.getElementById("profInputHouseNo").value.trim(),
+        landmark: document.getElementById("profInputLandmark").value.trim(),
         address: document.getElementById("profInputAddress").value.trim(),
         city: document.getElementById("profInputCity").value.trim(),
+        state: document.getElementById("profInputState").value.trim(),
         pin: document.getElementById("profInputPin").value.trim()
       };
       localStorage.setItem(KEYS.profile, JSON.stringify(savedProfile));
@@ -2321,31 +2928,51 @@
     });
 
     /* ------------------------------------------------------------
-       15. ADMIN PANEL (PRODUCTS + COUPONS & OFFERS + ORDERS)
+       15. ADMIN PANEL (PRODUCTS + ORDERS/TRACKING/NOTIFS + COUPONS + SETTINGS)
        ------------------------------------------------------------ */
     function switchAdminTab(tab) {
       const views = {
         products: document.getElementById("adminProductsView"),
+        orders: document.getElementById("adminOrdersView"),
         coupons: document.getElementById("adminCouponsView"),
-        orders: document.getElementById("adminOrdersView")
+        settings: document.getElementById("adminSettingsView")
       };
       const btns = {
         products: document.getElementById("tabAdminProducts"),
+        orders: document.getElementById("tabAdminOrders"),
         coupons: document.getElementById("tabAdminCoupons"),
-        orders: document.getElementById("tabAdminOrders")
+        settings: document.getElementById("tabAdminSettings")
       };
       Object.keys(views).forEach((k) => {
         views[k].classList.toggle("hidden", k !== tab);
-        btns[k].className = (k === tab ? "btn-gold" : "btn-outline-lux") + " px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5";
+        btns[k].className = (k === tab ? "btn-gold" : "btn-outline-lux") + " relative px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer shrink-0 inline-flex items-center gap-1.5";
       });
       if (tab === "coupons") renderAdminCoupons();
       if (tab === "orders") renderAdminOrders();
+      if (tab === "settings") renderAdminSettings();
       refreshIcons();
     }
 
     document.getElementById("tabAdminProducts").addEventListener("click", () => switchAdminTab("products"));
-    document.getElementById("tabAdminCoupons").addEventListener("click", () => switchAdminTab("coupons"));
     document.getElementById("tabAdminOrders").addEventListener("click", () => switchAdminTab("orders"));
+    document.getElementById("tabAdminCoupons").addEventListener("click", () => switchAdminTab("coupons"));
+    document.getElementById("tabAdminSettings").addEventListener("click", () => switchAdminTab("settings"));
+
+    document.getElementById("adminViewNewOrdersBtn").addEventListener("click", () => switchAdminTab("orders"));
+    document.getElementById("adminMarkAllReadBtn").addEventListener("click", async () => {
+      for (const o of orders) {
+        if (o.seenByAdmin === false) {
+          o.seenByAdmin = true;
+          if (db && o.docId) {
+            try { await setDoc(doc(db, "naseeb_orders", o.docId), { seenByAdmin: true }, { merge: true }); } catch (e) {}
+          }
+        }
+      }
+      localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+      updateAdminNotificationsUI();
+      renderAdminOrders();
+      showToast("All order notifications marked as read.");
+    });
 
     function renderAdminPage() {
       const denied = document.getElementById("adminAccessDenied");
@@ -2358,9 +2985,11 @@
       }
       denied.classList.add("hidden");
       work.classList.remove("hidden");
+      updateAdminNotificationsUI();
       renderAdminInventory();
       renderAdminCoupons();
       renderAdminOrders();
+      renderAdminSettings();
       refreshIcons();
     }
 
@@ -2504,7 +3133,7 @@
       refreshIcons();
     }
 
-    // ---- COUPONS & OFFERS MANAGER LOGIC ----
+    // ---- COUPONS & OFFERS MANAGER ----
     const cpnTypePercentBtn = document.getElementById("cpnTypePercentBtn");
     const cpnTypeFlatBtn = document.getElementById("cpnTypeFlatBtn");
     const cpnTypeValue = document.getElementById("cpnTypeValue");
@@ -2618,41 +3247,231 @@
       refreshIcons();
     }
 
-    // ---- ADMIN ORDERS MANAGER ----
+    // ---- ADMIN ORDERS & TRACKING MANAGER ----
+    const ADMIN_STATUS_OPTIONS = ["Placed", "Confirmed", "Crafting", "Quality Check", "Out for Delivery", "Delivered", "Cancelled"];
+    const PAYMENT_STATUS_OPTIONS = ["Pending QR Verification", "Advance Paid", "Fully Paid"];
+
+    document.getElementById("adminOrderFilterStatus").addEventListener("change", renderAdminOrders);
+
     function renderAdminOrders() {
+      const filterVal = document.getElementById("adminOrderFilterStatus")?.value || "All";
+      const filtered = filterVal === "All" ? orders : orders.filter((o) => (o.status || "Placed") === filterVal);
+      document.getElementById("admOrdersCount").textContent = filtered.length;
+
       const wrap = document.getElementById("admOrdersList");
-      if (!orders.length) {
-        wrap.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">No customer orders yet.</p>`;
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-xs" style="color: var(--text-muted);">No orders match this filter.</div>`;
         return;
       }
-      wrap.innerHTML = orders.map((o, idx) => `
-        <div class="surface-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <p class="text-sm font-bold gold-gradient-text">${o.orderId} <span class="text-xs font-normal" style="color: var(--text-muted);">(${o.dateStr || ""})</span></p>
-            <p class="text-xs font-semibold">${o.customerName} &bull; ${o.phone}</p>
-            <p class="text-[11px]" style="color: var(--text-muted);">${o.address}</p>
-            ${o.couponCode ? `<p class="text-[11px] text-emerald-500 font-semibold">Coupon: ${o.couponCode} (-${fmtINR(o.discountAmount)})</p>` : ""}
-            <p class="text-xs font-bold">Total: ${fmtINR(o.total)}</p>
-          </div>
-          <select data-ord-status="${idx}" class="lux-input px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer w-full sm:w-auto">
-            ${ORDER_STEPS.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
-          </select>
-        </div>
-      `).join("");
 
-      wrap.querySelectorAll("[data-ord-status]").forEach((sel) => {
-        sel.addEventListener("change", async (e) => {
-          const idx = Number(sel.dataset.ordStatus);
-          const newStatus = e.target.value;
-          orders[idx].status = newStatus;
+      wrap.innerHTML = filtered.map((o) => {
+        const realIdx = orders.findIndex((x) => x.orderId === o.orderId);
+        const cleanPhone = (o.phone || "").replace(/[^0-9]/g, "");
+        const waCustomerMsg = encodeURIComponent(
+          `Hello ${o.customerName}, update for your NASEEB FURNITURE Order ${o.orderId}:\nStatus: ${o.status}\n` +
+          (o.trackingId ? `Tracking/Vehicle: ${o.trackingId}\n` : "") +
+          (o.estimatedDelivery ? `Est. Delivery: ${o.estimatedDelivery}\n` : "") +
+          (o.trackingNote ? `Note: ${o.trackingNote}` : "")
+        );
+
+        return `
+          <div class="surface-card rounded-2xl p-5 space-y-4 ${o.seenByAdmin === false ? "border-2 border-rose-500/60" : ""}">
+            <!-- Top Row -->
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b pb-3" style="border-color: var(--border-subtle);">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-serif-lux text-lg font-bold gold-gradient-text">${o.orderId}</span>
+                  ${o.seenByAdmin === false ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">NEW</span>` : ""}
+                  <span class="text-xs" style="color: var(--text-muted);">${o.dateStr || ""}</span>
+                </div>
+                <p class="text-xs font-bold">${o.customerName} &bull; ${o.phone} ${o.altPhone ? `(Alt: ${o.altPhone})` : ""}</p>
+                <p class="text-[11px]" style="color: var(--text-secondary);">📍 ${o.address}</p>
+                <p class="text-[11px]" style="color: var(--text-muted);">
+                  Distance: <strong>${o.distanceKm || 0} km</strong> &bull; Delivery: <strong>${fmtINR(o.deliveryCharge || 0)}</strong>
+                  ${o.couponCode ? ` &bull; <span class="text-emerald-500 font-semibold">Coupon ${o.couponCode} (-${fmtINR(o.discountAmount)})</span>` : ""}
+                </p>
+                ${o.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-300">Note: ${o.note}</p>` : ""}
+              </div>
+
+              <div class="text-right space-y-1">
+                <p class="text-lg font-bold gold-gradient-text">${fmtINR(o.total)}</p>
+                <div class="flex items-center justify-end gap-2">
+                  ${cleanPhone ? `
+                    <a href="https://wa.me/91${cleanPhone.slice(-10)}?text=${waCustomerMsg}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold inline-flex items-center gap-1">
+                      <i data-lucide="message-circle" class="w-3 h-3"></i> Notify
+                    </a>
+                  ` : ""}
+                  <button type="button" data-ord-del="${realIdx}" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 cursor-pointer" title="Delete Order">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ordered Items -->
+            <div class="text-xs space-y-1">
+              ${(o.items || []).map((it) => `
+                <div class="flex justify-between">
+                  <span>• ${it.name} <strong>&times;${it.qty}</strong></span>
+                  <span class="font-semibold">${fmtINR(it.price * it.qty)}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- Status & Live Tracking Editor -->
+            <div class="p-3.5 rounded-xl surface-secondary border space-y-3" style="border-color: var(--border-subtle);">
+              <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--gold-2);">Manage Status &amp; Live Tracking</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="text-[10px] font-semibold block mb-1" style="color: var(--text-muted);">Order Status</label>
+                  <select data-track-status="${realIdx}" class="lux-input w-full px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+                    ${ADMIN_STATUS_OPTIONS.map((st) => `<option value="${st}" ${(o.status || "Placed") === st ? "selected" : ""}>${st}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold block mb-1" style="color: var(--text-muted);">Payment Status</label>
+                  <select data-track-pay="${realIdx}" class="lux-input w-full px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+                    ${PAYMENT_STATUS_OPTIONS.map((ps) => `<option value="${ps}" ${(o.paymentStatus || "Pending QR Verification") === ps ? "selected" : ""}>${ps}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold block mb-1" style="color: var(--text-muted);">Tracking ID / Vehicle No.</label>
+                  <input data-track-id="${realIdx}" type="text" value="${o.trackingId || ""}" placeholder="e.g. WB-65-A-1234" class="lux-input w-full px-3 py-2 rounded-lg text-xs" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold block mb-1" style="color: var(--text-muted);">Est. Delivery Date</label>
+                  <input data-track-eta="${realIdx}" type="text" value="${o.estimatedDelivery || ""}" placeholder="e.g. 5 Jan 2027" class="lux-input w-full px-3 py-2 rounded-lg text-xs" />
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input data-track-note="${realIdx}" type="text" value="${o.trackingNote || ""}" placeholder="Live update note for customer (e.g. Teak frame ready, upholstery in progress)" class="lux-input flex-1 px-3 py-2 rounded-lg text-xs" />
+                <button type="button" data-save-tracking="${realIdx}" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i> Save Tracking Update
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-save-tracking]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.saveTracking);
+          const ord = orders[idx];
+          if (!ord) return;
+
+          const updates = {
+            status: wrap.querySelector(`[data-track-status="${idx}"]`).value,
+            paymentStatus: wrap.querySelector(`[data-track-pay="${idx}"]`).value,
+            trackingId: wrap.querySelector(`[data-track-id="${idx}"]`).value.trim(),
+            estimatedDelivery: wrap.querySelector(`[data-track-eta="${idx}"]`).value.trim(),
+            trackingNote: wrap.querySelector(`[data-track-note="${idx}"]`).value.trim(),
+            seenByAdmin: true
+          };
+
+          orders[idx] = { ...ord, ...updates };
           localStorage.setItem(KEYS.orders, JSON.stringify(orders));
-          if (db && orders[idx].docId) {
-            try { await setDoc(doc(db, "naseeb_orders", orders[idx].docId), { status: newStatus }, { merge: true }); } catch (err) {}
+          if (db && ord.docId) {
+            try { await setDoc(doc(db, "naseeb_orders", ord.docId), updates, { merge: true }); } catch (err) {}
           }
-          showToast(`Order ${orders[idx].orderId} updated to ${newStatus}`);
+          updateAdminNotificationsUI();
+          renderAdminOrders();
+          renderOrdersPage();
+          showToast(`Tracking saved for ${ord.orderId}!`);
         });
       });
+
+      wrap.querySelectorAll("[data-ord-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.ordDel);
+          const ord = orders[idx];
+          if (!ord) return;
+          orders.splice(idx, 1);
+          localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+          if (db && ord.docId) {
+            try { await deleteDoc(doc(db, "naseeb_orders", ord.docId)); } catch (err) {}
+          }
+          updateAdminNotificationsUI();
+          renderAdminOrders();
+          renderOrdersPage();
+          showToast(`Order ${ord.orderId} removed.`);
+        });
+      });
+
+      refreshIcons();
     }
+
+    // ---- ADMIN DELIVERY & PAYMENT QR SETTINGS ----
+    function renderAdminSettings() {
+      document.getElementById("setRatePerKm").value = storeSettings.ratePerKm ?? 25;
+      document.getElementById("setBaseCharge").value = storeSettings.baseCharge ?? 0;
+      document.getElementById("setFreeKm").value = storeSettings.freeKm ?? 0;
+      document.getElementById("setUpiId").value = storeSettings.upiId || "";
+      document.getElementById("setQrUrlInput").value = (storeSettings.qrImage || "").startsWith("http") ? storeSettings.qrImage : "";
+      updateAdminQrPreview(storeSettings.qrImage, storeSettings.upiId);
+    }
+
+    function updateAdminQrPreview(src, upi) {
+      const img = document.getElementById("adminQrPreviewImg");
+      const ph = document.getElementById("adminQrPlaceholder");
+      const upiEl = document.getElementById("adminUpiPreview");
+      if (src) {
+        img.src = src;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+      upiEl.textContent = upi || "Upload your QR anytime when ready.";
+    }
+
+    document.getElementById("setQrFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          adminCompressedQr = canvas.toDataURL("image/png");
+          document.getElementById("setQrUrlInput").value = "";
+          updateAdminQrPreview(adminCompressedQr, document.getElementById("setUpiId").value);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("setQrUrlInput").addEventListener("input", (e) => {
+      if (e.target.value.trim()) {
+        adminCompressedQr = "";
+        updateAdminQrPreview(e.target.value.trim(), document.getElementById("setUpiId").value);
+      }
+    });
+
+    document.getElementById("adminSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin(currentUser)) return;
+      storeSettings = {
+        ratePerKm: Number(document.getElementById("setRatePerKm").value || 0),
+        baseCharge: Number(document.getElementById("setBaseCharge").value || 0),
+        freeKm: Number(document.getElementById("setFreeKm").value || 0),
+        upiId: document.getElementById("setUpiId").value.trim(),
+        qrImage: adminCompressedQr || document.getElementById("setQrUrlInput").value.trim() || storeSettings.qrImage || ""
+      };
+      localStorage.setItem(KEYS.settings, JSON.stringify(storeSettings));
+      if (db) {
+        try { await setDoc(doc(db, "naseeb_settings", "store"), storeSettings, { merge: true }); } catch (err) {}
+      }
+      renderAdminSettings();
+      showToast("Delivery rate & Payment QR saved live!");
+    });
 
     function renderAllViews() {
       updateCartBadges();
@@ -2661,6 +3480,7 @@
       renderShowcasePage();
       renderOrdersPage();
       renderProfilePage();
+      updateAdminNotificationsUI();
       if (isAdmin(currentUser)) renderAdminInventory();
       refreshIcons();
     }
