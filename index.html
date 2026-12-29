@@ -1,1 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASEEB FURNITURE — Royal Craftsmanship • Timeless Living</title>
 
+  <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & THEME VARIABLES (DARK DEFAULT / LIGHT MODE)
+       ============================================================ */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #090807;
+      --bg-secondary: #141210;
+      --bg-card: rgba(20, 18, 16, 0.78);
+      --bg-card-solid: #161310;
+      --bg-elevated: rgba(30, 26, 22, 0.85);
+      --text-primary: #F7F3EB;
+      --text-secondary: #C8BCA8;
+      --text-muted: #8E8271;
+      --gold-1: #F5D77F;
+      --gold-2: #D4AF37;
+      --gold-3: #9A7218;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-gold-strong: rgba(245, 215, 127, 0.55);
+      --glow-radial: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.22) 0%, rgba(154, 114, 24, 0.08) 40%, rgba(9, 8, 7, 0) 75%);
+      --door-wood-1: #1e130c;
+      --door-wood-2: #120b07;
+      --door-wood-3: #0b0705;
+      --door-panel-bg: linear-gradient(145deg, #24170f 0%, #140c08 55%, #0d0805 100%);
+      --door-trim: #D4AF37;
+      --door-shadow: rgba(0, 0, 0, 0.88);
+      --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.2);
+      --btn-google-bg: rgba(255, 255, 255, 0.05);
+      --btn-google-hover: rgba(212, 175, 55, 0.14);
+      --badge-bg: rgba(212, 175, 55, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FAF6F0;
+      --bg-secondary: #EFE7DA;
+      --bg-card: rgba(250, 246, 240, 0.84);
+      --bg-card-solid: #F7F1E7;
+      --bg-elevated: rgba(239, 231, 218, 0.9);
+      --text-primary: #231A15;
+      --text-secondary: #5A493D;
+      --text-muted: #826E5F;
+      --gold-1: #D4AF37;
+      --gold-2: #B08422;
+      --gold-3: #7A5810;
+      --border-gold: rgba(176, 132, 34, 0.32);
+      --border-gold-strong: rgba(176, 132, 34, 0.6);
+      --glow-radial: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.24) 0%, rgba(176, 132, 34, 0.08) 42%, rgba(250, 246, 240, 0) 75%);
+      --door-wood-1: #E9DEC9;
+      --door-wood-2: #D8C7AB;
+      --door-wood-3: #C5B08E;
+      --door-panel-bg: linear-gradient(145deg, #F3EBDD 0%, #E4D6BE 55%, #D5C2A3 100%);
+      --door-trim: #B08422;
+      --door-shadow: rgba(35, 26, 21, 0.35);
+      --shadow-card: 0 24px 60px rgba(35, 26, 21, 0.12), 0 0 0 1px rgba(176, 132, 34, 0.25);
+      --btn-google-bg: rgba(255, 255, 255, 0.85);
+      --btn-google-hover: rgba(212, 175, 55, 0.16);
+      --badge-bg: rgba(176, 132, 34, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Ambient Showroom Glow Background */
+    .showroom-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        var(--glow-radial),
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.06), transparent 45%);
+      transition: background 0.5s ease;
+    }
+
+    /* Floating Gold Dust Canvas */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       STAGE 1: 3D ROYAL DOUBLE-DOOR INTRO (GPU-ACCELERATED 60FPS)
+       ============================================================ */
+    .door-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
+      overflow: hidden;
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+      will-change: opacity;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .door-stage.hidden-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Brief golden light pulse that vanishes immediately as doors open */
+    .door-seam-glow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      transform: translate3d(-50%, 0, 0) scaleX(1);
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(245, 215, 127, 0.45) 20%,
+        rgba(255, 238, 175, 0.9) 50%,
+        rgba(245, 215, 127, 0.45) 80%,
+        transparent 100%
+      );
+      box-shadow: 0 0 24px 6px rgba(212, 175, 55, 0.55);
+      z-index: 45;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: seamPulse 1.2s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .door-stage.doors-open .door-seam-glow {
+      animation: none;
+      opacity: 0;
+      transform: translate3d(-50%, 0, 0) scaleX(0);
+    }
+
+    @keyframes seamPulse {
+      0%, 100% { opacity: 0.55; transform: translate3d(-50%, 0, 0) scaleX(0.9); }
+      50% { opacity: 0.95; transform: translate3d(-50%, 0, 0) scaleX(1.25); }
+    }
+
+    /* Individual Door Leaf — Pure Transform Animation (No Box-Shadow Animation) */
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: calc(50% + 1px);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        linear-gradient(180deg, var(--door-wood-1) 0%, var(--door-wood-2) 50%, var(--door-wood-3) 100%);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+      transform: translate3d(0, 0, 0) rotateY(0deg);
+      transition: transform 1.8s cubic-bezier(0.25, 1, 0.35, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+      z-index: 42;
+    }
+
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Open State: Fluid 3D Hardware-Accelerated Swing */
+    .door-stage.doors-open .door-left {
+      transform: translate3d(0, 0, 0) rotateY(-108deg);
+    }
+
+    .door-stage.doors-open .door-right {
+      transform: translate3d(0, 0, 0) rotateY(108deg);
+    }
+
+    /* Ornate Carved Door Panels */
+    .door-panel-stack {
+      height: 84%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.5vh, 28px);
+    }
+
+    .carved-panel {
+      flex: 1;
+      position: relative;
+      border-radius: 10px;
+      background: var(--door-panel-bg);
+      border: 1.5px solid var(--border-gold-strong);
+      box-shadow:
+        inset 0 0 0 6px rgba(0, 0, 0, 0.18),
+        inset 0 0 0 7.5px var(--border-gold),
+        0 10px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .carved-panel::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Brass/Gold Royal Door Handles */
+    .door-handle {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 118px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F5D77F 0%, #D4AF37 45%, #8A6212 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      z-index: 44;
+    }
+
+    .door-left .door-handle {
+      right: clamp(12px, 2.2vw, 28px);
+    }
+
+    .door-right .door-handle {
+      left: clamp(12px, 2.2vw, 28px);
+    }
+
+    .door-handle::before,
+    .door-handle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #8A6212, #F5D77F, #8A6212);
+    }
+
+    .door-handle::before { top: 14px; }
+    .door-handle::after { bottom: 14px; }
+
+    /* ============================================================
+       STAGE 2: LOGO REVEAL OVERLAY
+       ============================================================ */
+    .logo-reveal-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.76);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .logo-reveal-stage.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .logo-reveal-stage.docking {
+      opacity: 0;
+      transform: translateY(-120px) scale(0.55);
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Metallic Sheen Sweep on Logo */
+    .crest-shimmer-wrap {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .crest-shimmer-wrap::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -130%;
+      width: 65%;
+      height: 140%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 244, 200, 0.05) 35%,
+        rgba(255, 244, 200, 0.55) 50%,
+        rgba(255, 244, 200, 0.05) 65%,
+        transparent 100%
+      );
+      transform: skewX(-18deg);
+      animation: goldSheen 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes goldSheen {
+      0% { left: -130%; }
+      45%, 100% { left: 165%; }
+    }
+
+    /* ============================================================
+       LUXURY GLASSMORPHIC CARDS & BUTTONS
+       ============================================================ */
+    .luxury-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-google-luxury {
+      position: relative;
+      overflow: hidden;
+      background: var(--btn-google-bg);
+      border: 1px solid var(--border-gold-strong);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .btn-google-luxury:hover:not(:disabled) {
+      background: var(--btn-google-hover);
+      border-color: var(--gold-1);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-google-luxury::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(245, 215, 127, 0.24), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn-google-luxury:hover::before {
+      left: 100%;
+    }
+
+    .btn-subtle-gold {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .btn-subtle-gold:hover {
+      border-color: var(--gold-2);
+      color: var(--text-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Smooth View Transitions */
+    .view-section {
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    .view-enter {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .view-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Spinner */
+    .gold-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(212, 175, 55, 0.25);
+      border-top-color: var(--gold-1);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+  <!-- Ambient Background & Floating Gold Dust -->
+  <div class="showroom-bg"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       FLOATING TOP-RIGHT CONTROLS (THEME TOGGLE)
+       ============================================================ -->
+  <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2.5">
+    <!-- Skip Intro Button (Visible only during intro) -->
+    <button
+      id="skipIntroBtn"
+      type="button"
+      class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide luxury-card hover:scale-105 transition-transform cursor-pointer"
+      style="color: var(--text-secondary);"
+      aria-label="Skip Intro Animation"
+    >
+      Skip Intro
+    </button>
+
+    <!-- Dark / Light Theme Switcher -->
+    <button
+      id="themeToggleBtn"
+      type="button"
+      class="p-2.5 sm:p-3 rounded-full luxury-card hover:scale-105 transition-transform cursor-pointer flex items-center gap-2"
+      aria-label="Toggle Dark and Light Theme"
+      title="Switch Theme"
+    >
+      <!-- Sun Icon (shown in dark mode to switch to light) -->
+      <svg id="sunIcon" class="w-5 h-5" style="color: var(--gold-1);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+      </svg>
+      <!-- Moon Icon (shown in light mode to switch to dark) -->
+      <svg id="moonIcon" class="w-5 h-5 hidden" style="color: var(--gold-2);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+      </svg>
+      <span id="themeLabel" class="hidden sm:inline text-xs font-medium tracking-wider uppercase pr-1" style="color: var(--text-secondary);">Light</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       STAGE 1: 3D CARVED WOODEN DOUBLE-DOOR INTRO
+       ============================================================ -->
+  <div id="doorStage" class="door-stage" aria-hidden="true">
+    <div class="door-seam-glow"></div>
+
+    <!-- Left Royal Door -->
+    <div class="door-leaf door-left">
+      <div class="door-panel-stack">
+        <div class="carved-panel"></div>
+        <div class="carved-panel"></div>
+      </div>
+      <div class="door-handle"></div>
+    </div>
+
+    <!-- Right Royal Door -->
+    <div class="door-leaf door-right">
+      <div class="door-panel-stack">
+        <div class="carved-panel"></div>
+        <div class="carved-panel"></div>
+      </div>
+      <div class="door-handle"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STAGE 2: CINEMATIC LOGO REVEAL
+       ============================================================ -->
+  <div id="logoRevealStage" class="logo-reveal-stage">
+    <div class="crest-shimmer-wrap max-w-[320px] sm:max-w-[400px] w-full">
+      <div id="revealLogoMount"></div>
+    </div>
+    <p
+      class="mt-4 text-[11px] sm:text-xs font-medium tracking-[0.34em] uppercase text-center"
+      style="color: var(--gold-1);"
+    >
+      ROYAL CRAFTSMANSHIP &bull; TIMELESS LIVING
+    </p>
+  </div>
+
+  <!-- ============================================================
+       STAGE 3: FIREBASE GOOGLE LOGIN SCREEN
+       ============================================================ -->
+  <main
+    id="loginSection"
+    class="view-section view-hidden view-enter relative z-10 min-h-screen flex items-center justify-center px-4 py-12"
+  >
+    <div class="w-full max-w-md luxury-card rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+      <!-- Subtle Top Gold Accent Line -->
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[2px]"
+        style="background: linear-gradient(90deg, transparent, var(--gold-1), transparent);"
+      ></div>
+
+      <!-- Docked Brand Crest Logo -->
+      <div class="crest-shimmer-wrap mx-auto w-56 sm:w-64 mb-3">
+        <div id="loginLogoMount"></div>
+      </div>
+
+      <p
+        class="text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase mb-5"
+        style="color: var(--gold-2);"
+      >
+        ROYAL CRAFTSMANSHIP &bull; TIMELESS LIVING
+      </p>
+
+      <h1 class="font-royal text-xl sm:text-2xl font-semibold tracking-wide mb-2" style="color: var(--text-primary);">
+        Welcome to the Royal Showroom
+      </h1>
+      <p class="text-xs sm:text-sm leading-relaxed mb-7 px-2" style="color: var(--text-secondary);">
+        Sign in to explore luxury collections, place online orders &amp; manage billing seamlessly.
+      </p>
+
+      <!-- Inline Styled Error / Domain Notice Box (No alert()) -->
+      <div
+        id="authAlertBox"
+        class="hidden mb-5 p-3.5 rounded-2xl text-left text-xs leading-relaxed border"
+        style="background: rgba(212, 175, 55, 0.1); border-color: var(--border-gold-strong); color: var(--text-primary);"
+      >
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--gold-1);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          <div>
+            <p id="authAlertTitle" class="font-semibold mb-1" style="color: var(--gold-1);"></p>
+            <p id="authAlertMessage" style="color: var(--text-secondary);"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary CTA: Continue with Google -->
+      <button
+        id="googleLoginBtn"
+        type="button"
+        class="btn-google-luxury w-full py-3.5 px-5 rounded-2xl font-medium text-sm sm:text-base flex items-center justify-center gap-3 cursor-pointer"
+      >
+        <span id="googleBtnIcon" class="flex items-center justify-center">
+          <!-- Authentic Google G SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+        </span>
+        <span id="googleBtnSpinner" class="gold-spinner hidden"></span>
+        <span id="googleBtnText">Continue with Google</span>
+      </button>
+
+      <!-- Secondary Guest Preview CTA -->
+      <button
+        id="guestPreviewBtn"
+        type="button"
+        class="btn-subtle-gold w-full mt-3 py-3 px-5 rounded-2xl text-xs sm:text-sm font-medium cursor-pointer"
+      >
+        Preview Showroom (Guest Mode)
+      </button>
+
+      <!-- Footer Actions -->
+      <div class="mt-6 pt-5 border-t flex items-center justify-between text-xs" style="border-color: var(--border-gold); color: var(--text-muted);">
+        <button
+          id="replayIntroFromLogin"
+          type="button"
+          class="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+          style="color: var(--gold-2);"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          Replay Door Intro
+        </button>
+        <span>Secured by Firebase</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       POST-LOGIN: LUXURY SHOWROOM WELCOME DASHBOARD (PHASE 2 READY)
+       ============================================================ -->
+  <section
+    id="dashboardSection"
+    class="view-section view-hidden view-enter relative z-10 min-h-screen px-4 sm:px-8 py-8 sm:py-12 max-w-6xl mx-auto"
+  >
+    <!-- Top Header Bar -->
+    <header class="luxury-card rounded-3xl p-4 sm:p-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div id="dashLogoMount" class="w-20 sm:w-24 shrink-0"></div>
+        <div>
+          <span
+            id="authStatusBadge"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide mb-1.5"
+            style="background: var(--badge-bg); color: var(--gold-1); border: 1px solid var(--border-gold);"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Authenticated via Firebase
+          </span>
+          <h2 class="font-royal text-lg sm:text-2xl font-semibold" style="color: var(--text-primary);">
+            NASEEB FURNITURE
+          </h2>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Royal Showroom &amp; Management Suite
+          </p>
+        </div>
+      </div>
+
+      <!-- User Profile & Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex items-center gap-3 px-3.5 py-2 rounded-2xl border" style="border-color: var(--border-gold); background: var(--bg-elevated);">
+          <img
+            id="userAvatarImg"
+            src=""
+            alt="User Avatar"
+            class="w-9 h-9 rounded-full object-cover border hidden"
+            style="border-color: var(--gold-2);"
+          />
+          <div
+            id="userAvatarMonogram"
+            class="w-9 h-9 rounded-full flex items-center justify-center font-royal font-bold text-sm"
+            style="background: linear-gradient(135deg, var(--gold-1), var(--gold-3)); color: #120d08;"
+          >
+            NF
+          </div>
+          <div class="text-left">
+            <p id="userDisplayName" class="text-xs sm:text-sm font-semibold leading-tight" style="color: var(--text-primary);">
+              Royal Guest
+            </p>
+            <p id="userEmailText" class="text-[11px] leading-tight" style="color: var(--text-muted);">
+              guest@naseebfurniture.com
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="replayIntroFromDash"
+          type="button"
+          class="btn-subtle-gold px-3.5 py-2.5 rounded-xl text-xs font-medium cursor-pointer"
+        >
+          Replay Door Intro
+        </button>
+
+        <button
+          id="signOutBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-all hover:opacity-90"
+          style="background: linear-gradient(135deg, var(--gold-1), var(--gold-2)); color: #140f0a;"
+        >
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Welcome Hero Banner -->
+    <div class="luxury-card rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold tracking-[0.28em] uppercase mb-2" style="color: var(--gold-2);">
+          PHASE 1 COMPLETE &bull; READY FOR PHASE 2
+        </p>
+        <h1 class="font-royal text-2xl sm:text-4xl font-bold mb-3" style="color: var(--text-primary);">
+          Welcome back, <span id="heroUserName" class="gold-text-gradient">Valued Guest</span>
+        </h1>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          Your royal showroom portal is live. Below are the four core modules prepared for the next phases of NASEEB FURNITURE.
+        </p>
+      </div>
+    </div>
+
+    <!-- Upcoming Modules Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Module 1: E-Commerce Catalog -->
+      <div class="luxury-card rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-4" style="background: var(--badge-bg); color: var(--gold-1);">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+        </div>
+        <h3 class="font-royal text-base font-semibold mb-1.5" style="color: var(--text-primary);">E-Commerce Catalog</h3>
+        <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+          Royal sofas, dining sets, bespoke beds &amp; smart category filters with cart.
+        </p>
+        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--gold-2);">Coming in Phase 2</span>
+      </div>
+
+      <!-- Module 2: Billing & Invoices -->
+      <div class="luxury-card rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-4" style="background: var(--badge-bg); color: var(--gold-1);">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+          </svg>
+        </div>
+        <h3 class="font-royal text-base font-semibold mb-1.5" style="color: var(--text-primary);">Billing &amp; Invoices</h3>
+        <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+          GST-ready luxury PDF invoices, payment receipts &amp; customer ledger.
+        </p>
+        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--gold-2);">Coming in Phase 2</span>
+      </div>
+
+      <!-- Module 3: Online Orders -->
+      <div class="luxury-card rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-4" style="background: var(--badge-bg); color: var(--gold-1);">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+          </svg>
+        </div>
+        <h3 class="font-royal text-base font-semibold mb-1.5" style="color: var(--text-primary);">Online Orders</h3>
+        <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+          Real-time order tracking, custom fabric requests &amp; delivery scheduling.
+        </p>
+        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--gold-2);">Coming in Phase 2</span>
+      </div>
+
+      <!-- Module 4: 3D Showcase -->
+      <div class="luxury-card rounded-3xl p-6 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center mb-4" style="background: var(--badge-bg); color: var(--gold-1);">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+        </div>
+        <h3 class="font-royal text-base font-semibold mb-1.5" style="color: var(--text-primary);">Royal Showcase</h3>
+        <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+          Interactive showroom gallery with wood finish &amp; upholstery previews.
+        </p>
+        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--gold-2);">Coming in Phase 2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN APPLICATION SCRIPT (FIREBASE v10 + ANIMATIONS + THEME)
+       ============================================================ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    /* ------------------------------------------------------------
+       1. FIREBASE INITIALIZATION
+       ------------------------------------------------------------ */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBQSipwDm7CUZktA2lIpaojrhKnH7clQg",
+      authDomain: "nbfurniture-b72f1.firebaseapp.com",
+      projectId: "nbfurniture-b72f1",
+      storageBucket: "nbfurniture-b72f1.firebasestorage.app",
+      messagingSenderId: "151948109758",
+      appId: "1:151948109758:web:ddd8b03f9fcf20ec4c7bef",
+      measurementId: "G-BHCRCEZM29"
+    };
+
+    let app, auth, provider;
+    try {
+      app = initializeApp(firebaseConfig);
+      try {
+        getAnalytics(app);
+      } catch (analyticsErr) {
+        // Analytics may be blocked in sandboxed iframes; safe to ignore
+        console.info("Analytics skipped:", analyticsErr.message);
+      }
+      auth = getAuth(app);
+      provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+    } catch (initErr) {
+      console.error("Firebase init error:", initErr);
+    }
+
+    /* ------------------------------------------------------------
+       2. CUSTOM HIGH-DETAIL ROYAL GOLD CREST SVG GENERATOR
+       ------------------------------------------------------------ */
+    function createNaseebCrestSVG(uid) {
+      return `
+        <svg viewBox="0 0 460 410" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]" role="img" aria-label="NASEEB FURNITURE Royal Gold Crest">
+          <defs>
+            <linearGradient id="goldGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2B2"/>
+              <stop offset="28%" stop-color="#E6C25A"/>
+              <stop offset="55%" stop-color="#C99B2B"/>
+              <stop offset="82%" stop-color="#F5D77F"/>
+              <stop offset="100%" stop-color="#8C6214"/>
+            </linearGradient>
+            <linearGradient id="goldVert-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF3BC"/>
+              <stop offset="48%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8A6112"/>
+            </linearGradient>
+            <linearGradient id="sofaBody-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F4D47A"/>
+              <stop offset="45%" stop-color="#C49326"/>
+              <stop offset="100%" stop-color="#7D560F"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer & Inner Royal Circular Arch -->
+          <path d="M 102 224 A 130 130 0 1 1 358 224" fill="none" stroke="url(#goldGrad-${uid})" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 114 222 A 118 118 0 1 1 346 222" fill="none" stroke="url(#goldGrad-${uid})" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+          <!-- Top Diamond Finial -->
+          <polygon points="230,22 236,30 230,38 224,30" fill="url(#goldGrad-${uid})"/>
+
+          <!-- Royal Jeweled Crown -->
+          <g transform="translate(230, 82)">
+            <path d="M -34 12 L -40 -14 L -18 -2 L 0 -24 L 18 -2 L 40 -14 L 34 12 Z" fill="url(#goldVert-${uid})" stroke="#7A540E" stroke-width="1.2"/>
+            <rect x="-34" y="12" width="68" height="7" rx="3" fill="url(#goldGrad-${uid})"/>
+            <circle cx="-40" cy="-16" r="3.5" fill="#FFF3BC"/>
+            <circle cx="0" cy="-27" r="4.5" fill="#FFF3BC"/>
+            <circle cx="40" cy="-16" r="3.5" fill="#FFF3BC"/>
+            <polygon points="0,-6 4,0 0,6 -4,0" fill="#FFF6CC"/>
+            <circle cx="-17" cy="2" r="2.2" fill="#FFF6CC"/>
+            <circle cx="17" cy="2" r="2.2" fill="#FFF6CC"/>
+            <!-- Crown Side Scrollwork -->
+            <path d="M -46 10 C -58 10, -64 -2, -74 4 C -82 9, -76 20, -66 17" fill="none" stroke="url(#goldGrad-${uid})" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 46 10 C 58 10, 64 -2, 74 4 C 82 9, 76 20, 66 17" fill="none" stroke="url(#goldGrad-${uid})" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- Ornate Tufted Chesterfield Sofa -->
+          <g transform="translate(230, 166)">
+            <!-- Carved Wooden Crest Top -->
+            <path d="M -72 -36 C -48 -46, -24 -42, 0 -54 C 24 -42, 48 -46, 72 -36 C 88 -30, 96 -14, 90 6 L -90 6 C -96 -14, -88 -30, -72 -36 Z" fill="url(#sofaBody-${uid})" stroke="#6E4B0C" stroke-width="1.5"/>
+            <!-- Diamond Tufting Lines -->
+            <g stroke="#7A540E" stroke-width="1.1" opacity="0.7">
+              <line x1="-50" y1="-34" x2="-22" y2="-4"/>
+              <line x1="-24" y1="-40" x2="8" y2="-4"/>
+              <line x1="2" y1="-44" x2="34" y2="-4"/>
+              <line x1="28" y1="-40" x2="56" y2="-4"/>
+              <line x1="50" y1="-34" x2="22" y2="-4"/>
+              <line x1="24" y1="-40" x2="-8" y2="-4"/>
+              <line x1="-2" y1="-44" x2="-34" y2="-4"/>
+              <line x1="-28" y1="-40" x2="-56" y2="-4"/>
+            </g>
+            <!-- Tuft Buttons -->
+            <g fill="#FFF2B2">
+              <circle cx="-36" cy="-22" r="2.2"/><circle cx="-12" cy="-26" r="2.2"/><circle cx="12" cy="-26" r="2.2"/><circle cx="36" cy="-22" r="2.2"/>
+              <circle cx="-24" cy="-12" r="2.2"/><circle cx="0" cy="-14" r="2.2"/><circle cx="24" cy="-12" r="2.2"/>
+            </g>
+            <!-- Left & Right Rolled Armrests -->
+            <path d="M -88 -18 C -112 -18, -118 4, -102 22 L -84 22 L -80 -6 Z" fill="url(#goldVert-${uid})" stroke="#6E4B0C" stroke-width="1.4"/>
+            <path d="M 88 -18 C 112 -18, 118 4, 102 22 L 84 22 L 80 -6 Z" fill="url(#goldVert-${uid})" stroke="#6E4B0C" stroke-width="1.4"/>
+            <!-- Two Luxury Cushions / Pillows -->
+            <rect x="-74" y="-14" width="38" height="28" rx="6" transform="rotate(-8 -55 0)" fill="url(#goldGrad-${uid})" stroke="#6E4B0C" stroke-width="1.2"/>
+            <rect x="36" y="-14" width="38" height="28" rx="6" transform="rotate(8 55 0)" fill="url(#goldGrad-${uid})" stroke="#6E4B0C" stroke-width="1.2"/>
+            <!-- Seat Cushions -->
+            <rect x="-82" y="10" width="80" height="20" rx="6" fill="url(#goldGrad-${uid})" stroke="#6E4B0C" stroke-width="1.2"/>
+            <rect x="2" y="10" width="80" height="20" rx="6" fill="url(#goldGrad-${uid})" stroke="#6E4B0C" stroke-width="1.2"/>
+            <!-- Carved Base Apron & Cabriole Legs -->
+            <path d="M -96 30 L 96 30 L 88 42 C 52 38, 22 44, 0 47 C -22 44, -52 38, -88 42 Z" fill="url(#goldVert-${uid})" stroke="#6E4B0C" stroke-width="1.2"/>
+            <path d="M -88 40 C -92 52, -96 58, -86 62 C -80 62, -78 52, -76 42 Z" fill="url(#goldVert-${uid})"/>
+            <path d="M 88 40 C 92 52, 96 58, 86 62 C 80 62, 78 52, 76 42 Z" fill="url(#goldVert-${uid})"/>
+          </g>
+
+          <!-- Regal Base Flourish Wings -->
+          <path d="M 118 228 C 86 218, 62 192, 54 166 C 68 186, 92 204, 128 214 Z" fill="url(#goldGrad-${uid})"/>
+          <path d="M 112 234 C 76 232, 46 216, 26 234 C 54 226, 86 236, 126 240 Z" fill="url(#goldGrad-${uid})"/>
+          <path d="M 342 228 C 374 218, 398 192, 406 166 C 392 186, 368 204, 332 214 Z" fill="url(#goldGrad-${uid})"/>
+          <path d="M 348 234 C 384 232, 414 216, 434 234 C 406 226, 374 236, 334 240 Z" fill="url(#goldGrad-${uid})"/>
+
+          <!-- Brand Typography: NASEEB -->
+          <text
+            x="230"
+            y="304"
+            text-anchor="middle"
+            font-family="Cinzel, 'Playfair Display', Georgia, serif"
+            font-size="68"
+            font-weight="700"
+            letter-spacing="10"
+            fill="url(#goldGrad-${uid})"
+          >NASEEB</text>
+
+          <!-- Ornate Divider Line -->
+          <line x1="68" y1="324" x2="210" y2="324" stroke="url(#goldGrad-${uid})" stroke-width="1.8"/>
+          <polygon points="230,317 238,324 230,331 222,324" fill="url(#goldGrad-${uid})"/>
+          <line x1="250" y1="324" x2="392" y2="324" stroke="url(#goldGrad-${uid})" stroke-width="1.8"/>
+
+          <!-- Sub-Typography: FURNITURE -->
+          <text
+            x="230"
+            y="358"
+            text-anchor="middle"
+            font-family="Cinzel, Georgia, serif"
+            font-size="25"
+            font-weight="600"
+            letter-spacing="13"
+            fill="url(#goldGrad-${uid})"
+          >FURNITURE</text>
+
+          <!-- Bottom Filigree Scrollwork -->
+          <g transform="translate(230, 384)" fill="none" stroke="url(#goldGrad-${uid})" stroke-width="2.2" stroke-linecap="round">
+            <path d="M 0 -10 L 0 12"/>
+            <path d="M -8 0 C -26 -14, -52 10, -72 -4 C -84 -12, -88 4, -74 8"/>
+            <path d="M 8 0 C 26 -14, 52 10, 72 -4 C 84 -12, 88 4, 74 8"/>
+            <circle cx="0" cy="0" r="3.5" fill="url(#goldGrad-${uid})" stroke="none"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Mount SVG logos in all 3 locations
+    document.getElementById("revealLogoMount").innerHTML = createNaseebCrestSVG("reveal");
+    document.getElementById("loginLogoMount").innerHTML = createNaseebCrestSVG("login");
+    document.getElementById("dashLogoMount").innerHTML = createNaseebCrestSVG("dash");
+
+    /* ------------------------------------------------------------
+       3. CONTROLLABLE DARK & LIGHT THEME SWITCHER
+       ------------------------------------------------------------ */
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("naseeb_theme", theme);
+      if (theme === "dark") {
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+        themeLabel.textContent = "Light";
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+        themeLabel.textContent = "Dark";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("naseeb_theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    /* ------------------------------------------------------------
+       4. FLOATING GOLDEN DUST MOTES (RESPONSIVE CANVAS)
+       ------------------------------------------------------------ */
+    const canvas = document.getElementById("dustCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 24000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -(Math.random() * 0.35 + 0.12),
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function animateDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = htmlEl.getAttribute("data-theme") === "dark";
+      const rgb = isDark ? "245, 215, 127" : "176, 132, 34";
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animateDust();
+
+    /* ------------------------------------------------------------
+       5. CINEMATIC 3-STAGE SEQUENCE CONTROLLER
+       ------------------------------------------------------------ */
+    const doorStage = document.getElementById("doorStage");
+    const logoRevealStage = document.getElementById("logoRevealStage");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+
+    let introTimers = [];
+    let currentUser = null;
+    let isGuestMode = false;
+    let introFinished = false;
+
+    function clearIntroTimers() {
+      introTimers.forEach((t) => clearTimeout(t));
+      introTimers = [];
+    }
+
+    function showSection(sectionEl) {
+      loginSection.classList.add("view-hidden", "view-enter");
+      loginSection.classList.remove("view-visible");
+      dashboardSection.classList.add("view-hidden", "view-enter");
+      dashboardSection.classList.remove("view-visible");
+
+      sectionEl.classList.remove("view-hidden");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          sectionEl.classList.remove("view-enter");
+          sectionEl.classList.add("view-visible");
+        });
+      });
+    }
+
+    function finishIntroAndRoute() {
+      clearIntroTimers();
+      introFinished = true;
+      doorStage.classList.add("doors-open", "hidden-stage");
+      doorStage.style.display = "none";
+      logoRevealStage.classList.remove("active");
+      logoRevealStage.classList.add("docking");
+      skipIntroBtn.classList.add("hidden");
+
+      if (currentUser || isGuestMode) {
+        showSection(dashboardSection);
+      } else {
+        showSection(loginSection);
+      }
+    }
+
+    function runDoorIntroSequence() {
+      clearIntroTimers();
+      introFinished = false;
+
+      // Hide main sections during intro
+      loginSection.classList.add("view-hidden", "view-enter");
+      loginSection.classList.remove("view-visible");
+      dashboardSection.classList.add("view-hidden", "view-enter");
+      dashboardSection.classList.remove("view-visible");
+
+      // Reset doors & logo stage cleanly
+      doorStage.style.display = "block";
+      doorStage.classList.remove("doors-open", "hidden-stage");
+      logoRevealStage.classList.remove("active", "docking");
+      skipIntroBtn.classList.remove("hidden");
+
+      // Force reflow so GPU transition starts cleanly on replay
+      void doorStage.offsetWidth;
+
+      // 0.55s: Swing 3D double doors open smoothly & dissolve center glow
+      introTimers.push(setTimeout(() => {
+        doorStage.classList.add("doors-open");
+      }, 550));
+
+      // 1.15s: Emerge Logo Reveal as doors part
+      introTimers.push(setTimeout(() => {
+        logoRevealStage.classList.add("active");
+      }, 1150));
+
+      // 2.25s: Fade out door stage completely
+      introTimers.push(setTimeout(() => {
+        doorStage.classList.add("hidden-stage");
+      }, 2250));
+
+      // 2.85s: Remove door stage from layout so zero artifacts remain
+      introTimers.push(setTimeout(() => {
+        doorStage.style.display = "none";
+      }, 2850));
+
+      // 3.35s: Dock logo upward and reveal Login or Dashboard
+      introTimers.push(setTimeout(() => {
+        logoRevealStage.classList.add("docking");
+        skipIntroBtn.classList.add("hidden");
+        introFinished = true;
+        if (currentUser || isGuestMode) {
+          showSection(dashboardSection);
+        } else {
+          showSection(loginSection);
+        }
+      }, 3350));
+    }
+
+    skipIntroBtn.addEventListener("click", finishIntroAndRoute);
+    document.getElementById("replayIntroFromLogin").addEventListener("click", runDoorIntroSequence);
+    document.getElementById("replayIntroFromDash").addEventListener("click", runDoorIntroSequence);
+
+    // Start intro on page load
+    window.addEventListener("load", runDoorIntroSequence);
+
+    /* ------------------------------------------------------------
+       6. FIREBASE GOOGLE AUTHENTICATION + GRACEFUL FALLBACK
+       ------------------------------------------------------------ */
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleBtnIcon = document.getElementById("googleBtnIcon");
+    const googleBtnSpinner = document.getElementById("googleBtnSpinner");
+    const googleBtnText = document.getElementById("googleBtnText");
+    const guestPreviewBtn = document.getElementById("guestPreviewBtn");
+    const authAlertBox = document.getElementById("authAlertBox");
+    const authAlertTitle = document.getElementById("authAlertTitle");
+    const authAlertMessage = document.getElementById("authAlertMessage");
+
+    const userAvatarImg = document.getElementById("userAvatarImg");
+    const userAvatarMonogram = document.getElementById("userAvatarMonogram");
+    const userDisplayName = document.getElementById("userDisplayName");
+    const userEmailText = document.getElementById("userEmailText");
+    const heroUserName = document.getElementById("heroUserName");
+    const authStatusBadge = document.getElementById("authStatusBadge");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    function setGoogleLoading(isLoading) {
+      googleLoginBtn.disabled = isLoading;
+      googleBtnIcon.classList.toggle("hidden", isLoading);
+      googleBtnSpinner.classList.toggle("hidden", !isLoading);
+      googleBtnText.textContent = isLoading ? "Signing in with Google..." : "Continue with Google";
+    }
+
+    function showAuthAlert(title, message) {
+      authAlertTitle.textContent = title;
+      authAlertMessage.textContent = message;
+      authAlertBox.classList.remove("hidden");
+    }
+
+    function hideAuthAlert() {
+      authAlertBox.classList.add("hidden");
+    }
+
+    function populateDashboard(user, guest = false) {
+      const name = guest ? "Royal Guest" : (user.displayName || "Valued Client");
+      const email = guest ? "guest.preview@naseebfurniture.com" : (user.email || "");
+      const initials = name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      userDisplayName.textContent = name;
+      userEmailText.textContent = email;
+      heroUserName.textContent = name.split(" ")[0];
+
+      if (!guest && user.photoURL) {
+        userAvatarImg.src = user.photoURL;
+        userAvatarImg.classList.remove("hidden");
+        userAvatarMonogram.classList.add("hidden");
+      } else {
+        userAvatarMonogram.textContent = initials || "NF";
+        userAvatarImg.classList.add("hidden");
+        userAvatarMonogram.classList.remove("hidden");
+      }
+
+      authStatusBadge.innerHTML = guest
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Guest Preview Mode`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Authenticated via Firebase`;
+    }
+
+    // Listen for real Firebase Auth state
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          isGuestMode = false;
+          hideAuthAlert();
+          populateDashboard(user, false);
+          if (introFinished) {
+            showSection(dashboardSection);
+          }
+        } else if (!isGuestMode && introFinished) {
+          showSection(loginSection);
+        }
+      });
+    }
+
+    // Google Sign-In Click Handler
+    googleLoginBtn.addEventListener("click", async () => {
+      hideAuthAlert();
+      if (!auth || !provider) {
+        showAuthAlert(
+          "Firebase Unavailable",
+          "Could not initialize Firebase Auth. You can use 'Preview Showroom (Guest Mode)' below to test the dashboard."
+        );
+        return;
+      }
+
+      setGoogleLoading(true);
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error("Google Sign-In Error:", err);
+        const code = err?.code || "";
+        if (code === "auth/unauthorized-domain") {
+          const host = window.location.hostname || "this preview domain";
+          showAuthAlert(
+            "Domain Not Whitelisted in Firebase",
+            `Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains. Meanwhile, click "Preview Showroom (Guest Mode)" below to explore.`
+          );
+        } else if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user") {
+          showAuthAlert(
+            "Sign-In Popup Interrupted",
+            "Please allow popups for this site and try again, or use Guest Mode below."
+          );
+        } else {
+          showAuthAlert(
+            "Authentication Notice",
+            `${err.message || "Unable to complete Google sign-in."} You can still test the showroom using Guest Mode below.`
+          );
+        }
+      } finally {
+        setGoogleLoading(false);
+      }
+    });
+
+    // Guest Preview Mode Click Handler
+    guestPreviewBtn.addEventListener("click", () => {
+      hideAuthAlert();
+      isGuestMode = true;
+      populateDashboard(null, true);
+      showSection(dashboardSection);
+    });
+
+    // Sign Out Click Handler
+    signOutBtn.addEventListener("click", async () => {
+      isGuestMode = false;
+      if (auth && currentUser) {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          console.error("Sign out error:", err);
+        }
+      }
+      currentUser = null;
+      showSection(loginSection);
+    });
+  </script>
+</body>
+</html>
